@@ -2277,6 +2277,7 @@
         // Firebase Auth State (kept in memory only)
         var fbUser = null;
         var fbIsAdmin = false;
+        var fbAuthResolved = false;
         var adminToken = '';
         var adminEmail = '';
         var adminConfigured = true;
@@ -2285,6 +2286,7 @@
         var adminSearch = '';
         var adminFilterCategory = 'All';
         var adminFilterStatus = 'All';
+        var adminRenderSeq = 0;
         var cartSyncTimer = null;
 
         // Cart State (persistent in localStorage + Firestore cart/{uid} when signed in)
@@ -3706,24 +3708,49 @@
         }
 
         async function renderAdminView() {
+          var seq = ++adminRenderSeq;
           adminView.innerHTML = '';
           if (!fbUser || !fbIsAdmin) {
             renderAdminAuth();
             return;
           }
 
+          adminView.appendChild(el('div', { className: 'admin-auth-wrap' }, [
+            el('div', { className: 'admin-auth-card', style: 'text-align:center;' }, [
+              el('h2', { style: 'margin:0 0 8px;font-size:19px;font-weight:500;', text: 'Loading dashboard…' }),
+              el('p', { style: 'font-size:13px;color:var(--muted);margin:0;', text: 'Syncing products, categories, orders, and customers.' })
+            ])
+          ]));
+
           try {
             await loadAdminDashboardData();
           } catch (err) {
+            if (seq !== adminRenderSeq) return;
+            var rawMsg = (err && err.message) ? String(err.message) : 'Unknown error';
+            var detailMsg = rawMsg;
+            try {
+              var parsedErr = JSON.parse(rawMsg);
+              if (parsedErr && parsedErr.error) {
+                detailMsg = parsedErr.error + (parsedErr.path ? ' (' + (parsedErr.operationType || 'read') + ' ' + parsedErr.path + ')' : '');
+              }
+            } catch (parseEx) {}
+            adminView.innerHTML = '';
             adminView.appendChild(el('div', { className: 'admin-auth-wrap' }, [
               el('div', { className: 'admin-auth-card' }, [
                 el('h2', { style: 'margin:0 0 8px;font-size:20px;font-weight:500;', text: 'Could not load dashboard' }),
-                el('p', { style: 'font-size:13px;color:var(--muted);margin:0 0 18px;', text: 'Make sure your Firestore security rules are published and your admin email is verified.' }),
-                el('button', { className: 'btn btn-primary', type: 'button', text: 'Retry', onClick: function () { renderAdminView(); } })
+                el('p', { style: 'font-size:13px;color:var(--muted);margin:0 0 12px;line-height:1.5;', text: 'Make sure your Firestore security rules are published and your signed-in account has verified access.' }),
+                el('div', { className: 'alert-box alert-error', style: 'margin-bottom:16px;font-size:12px;word-break:break-word;', text: detailMsg }),
+                el('div', { style: 'display:flex;gap:10px;flex-wrap:wrap;' }, [
+                  el('button', { className: 'btn btn-primary', type: 'button', text: 'Retry', onClick: function () { renderAdminView(); } }),
+                  el('button', { className: 'btn btn-outline', type: 'button', text: 'Back to Account', onClick: function () { navigate('/login'); } })
+                ])
               ])
             ]));
             return;
           }
+
+          if (seq !== adminRenderSeq) return;
+          adminView.innerHTML = '';
 
           var sidebar = el('aside', { className: 'admin-sidebar' }, [
             el('div', { style: 'padding:0 12px 14px;border-bottom:1px solid var(--border);margin-bottom:8px;' }, [
@@ -3911,7 +3938,7 @@
             var verifyHost = el('div');
             if (!fbUser.emailVerified) {
               verifyHost.appendChild(el('div', { className: 'alert-box alert-warn', style: 'margin-bottom:16px;' }, [
-                el('div', { text: 'Please verify your email address to complete orders securely.' }),
+                el('div', { text: 'Please verify your email address to unlock full account access. You can also sign out and continue with Google to verify instantly.' }),
                 el('div', { style: 'display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;' }, [
                   el('button', {
                     type: 'button',
@@ -5236,11 +5263,20 @@
         updateBagBadge();
         startLoader();
         whenFBReady().then(function (fb) {
+          var resolveAuthReady;
+          var authReadyPromise = new Promise(function (resolve) {
+            resolveAuthReady = resolve;
+            window.setTimeout(resolve, 3500);
+          });
+          var initialBootDone = false;
+
           fb.onAuthChange(async function (authState) {
             fbUser = authState.user;
             fbIsAdmin = authState.isAdmin;
+            fbAuthResolved = true;
             adminToken = authState.isAdmin ? 'active' : '';
             adminEmail = (authState.user && authState.user.email) || '';
+            resolveAuthReady();
 
             if (fbUser) {
               try {
@@ -5254,6 +5290,7 @@
               } catch (e) {}
             }
 
+            if (!initialBootDone) return;
             if (currentRoute === '/login') renderLoginView();
             else if (currentRoute === '/admin') {
               if (fbIsAdmin) renderAdminView();
@@ -5261,7 +5298,10 @@
             }
           });
 
-          fetchCatalog().then(function () {
+          var needsAuthFirst = window.location.pathname === '/admin' || window.location.pathname === '/login';
+          var bootTasks = needsAuthFirst ? [fetchCatalog(), authReadyPromise] : [fetchCatalog()];
+          Promise.all(bootTasks).then(function () {
+            initialBootDone = true;
             applyRoute(window.location.pathname);
           });
         });
