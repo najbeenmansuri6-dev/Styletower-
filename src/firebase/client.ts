@@ -67,8 +67,89 @@ try {
   db = getFirestore(app, firestoreDatabaseId);
 }
 const storage = getStorage(app);
+storage.maxUploadRetryTime = 4500;
+storage.maxOperationRetryTime = 4500;
 const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: 'select_account' });
+
+const mediaCache = new Map<string, string>();
+const mediaInFlight = new Map<string, Promise<string>>();
+
+function isStMediaUrl(url: string): boolean {
+  return typeof url === 'string' && /^st-media:\/\/[a-zA-Z0-9_-]{4,64}$/.test(url.trim());
+}
+
+function getStMediaId(url: string): string {
+  return url.trim().replace('st-media://', '');
+}
+
+async function compressImageFile(file: File): Promise<{
+  blob: Blob;
+  dataUrl: string;
+  contentType: 'image/webp' | 'image/jpeg' | 'image/png';
+}> {
+  const objectUrl = URL.createObjectURL(file);
+  try {
+    const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+      const node = new Image();
+      node.onload = () => resolve(node);
+      node.onerror = () => reject(new Error('Could not decode this image. Please choose a valid photo from your gallery.'));
+      node.src = objectUrl;
+    });
+
+    const preserveAlpha = file.type === 'image/png' || file.type === 'image/webp';
+    const maxAttempts: Array<{ maxDim: number; quality: number; mime: 'image/webp' | 'image/jpeg' }> = [
+      { maxDim: 960, quality: 0.82, mime: 'image/webp' },
+      { maxDim: 840, quality: 0.74, mime: 'image/webp' },
+      { maxDim: 720, quality: 0.66, mime: 'image/webp' },
+      { maxDim: 720, quality: 0.74, mime: 'image/jpeg' },
+      { maxDim: 600, quality: 0.66, mime: 'image/jpeg' },
+    ];
+
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('Image processor unavailable in this browser.');
+
+    let lastDataUrl = '';
+    let lastMime: 'image/webp' | 'image/jpeg' | 'image/png' = 'image/jpeg';
+
+    for (const attempt of maxAttempts) {
+      const srcW = img.naturalWidth || img.width || 1;
+      const srcH = img.naturalHeight || img.height || 1;
+      const scale = Math.min(1, attempt.maxDim / Math.max(srcW, srcH));
+      canvas.width = Math.max(1, Math.round(srcW * scale));
+      canvas.height = Math.max(1, Math.round(srcH * scale));
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (attempt.mime === 'image/jpeg' && !preserveAlpha) {
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      } else if (attempt.mime === 'image/jpeg') {
+        ctx.fillStyle = '#F7F3FC';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+      const candidate = canvas.toDataURL(attempt.mime, attempt.quality);
+      // Skip if browser does not support WebP encoding and returned PNG
+      const match = candidate.match(/^data:(image\/(?:webp|jpeg|png));base64,/);
+      const actualMime = (match?.[1] as 'image/webp' | 'image/jpeg' | 'image/png') || attempt.mime;
+      lastDataUrl = candidate;
+      lastMime = actualMime;
+      if (candidate.length <= 460000) break;
+    }
+
+    if (lastDataUrl.length > 540000) {
+      throw new Error('This photo is too detailed to compress safely. Please choose a smaller photo.');
+    }
+
+    const res = await fetch(lastDataUrl);
+    const blob = await res.blob();
+    return { blob, dataUrl: lastDataUrl, contentType: lastMime };
+  } finally {
+    URL.revokeObjectURL(objectUrl);
+  }
+}
 
 // Default Style Tower catalogue used strictly as read-only display fallback when Firestore
 // has no documents yet, or for the explicit admin-triggered "Seed Starter Catalogue" button
@@ -571,22 +652,96 @@ export const StyleTowerFB = {
     }
   },
 
-  // Admin: Storage Image Upload (products/{productId}/{filename})
-  async uploadProductImage(productId: string, file: File): Promise<string> {
-    if (!file) throw new Error('No file selected.');
-    const allowed = ['image/png', 'image/jpeg', 'image/webp'];
-    if (!allowed.includes(file.type)) {
-      throw new Error('Please upload a PNG, JPEG, or WebP image.');
+  // Resolve st-media:// gallery images (with memory cache)
+  getCachedMediaUrl(url: string): string {
+    if (!url) return '';
+    if (!isStMediaUrl(url)) return url;
+    return mediaCache.get(getStMediaId(url)) || '';
+  },
+
+  async resolveMediaUrl(url: string): Promise<string> {
+    if (!url) return '';
+    if (!isStMediaUrl(url)) return url;
+    const id = getStMediaId(url);
+    const cached = mediaCache.get(id);
+    if (cached) return cached;
+    const pending = mediaInFlight.get(id);
+    if (pending) return pending;
+
+    const task = getDoc(doc(db, 'productMedia', id))
+      .then((snap) => {
+        if (!snap.exists()) return '';
+        const dataUrl = String(snap.data().dataUrl || '');
+        if (/^data:image\/(webp|jpeg|png);base64,/.test(dataUrl)) {
+          mediaCache.set(id, dataUrl);
+          return dataUrl;
+        }
+        return '';
+      })
+      .catch(() => '')
+      .finally(() => {
+        mediaInFlight.delete(id);
+      });
+
+    mediaInFlight.set(id, task);
+    return task;
+  },
+
+  async deleteMediaRef(url: string) {
+    if (!isStMediaUrl(url)) return;
+    const id = getStMediaId(url);
+    mediaCache.delete(id);
+    try {
+      await deleteDoc(doc(db, 'productMedia', id));
+    } catch {
+      // Best-effort cleanup
     }
-    if (file.size > 10 * 1024 * 1024) {
-      throw new Error('Image must be 10 MB or smaller.');
+  },
+
+  // Admin: Gallery Image Upload — compresses on-device, tries Firebase Storage first,
+  // and seamlessly falls back to Firestore /productMedia/{id} when Storage isn't enabled yet.
+  async uploadProductImage(productId: string, file: File): Promise<{ url: string; provider: 'storage' | 'cloud-db'; previewUrl: string }> {
+    if (!file) throw new Error('No image selected.');
+    if (!file.type || !file.type.startsWith('image/')) {
+      throw new Error('Please choose an image file from your gallery (JPG, PNG, or WebP).');
     }
+    if (file.size > 25 * 1024 * 1024) {
+      throw new Error('Please select an image smaller than 25 MB.');
+    }
+
+    const compressed = await compressImageFile(file);
     const safeProdId = slugifyId(productId || 'product');
-    const ext = file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : 'jpg';
-    const fileName = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
-    const targetRef = storageRef(storage, `products/${safeProdId}/${fileName}`);
-    await uploadBytes(targetRef, file, { contentType: file.type });
-    return getDownloadURL(targetRef);
+    const ext = compressed.contentType === 'image/png' ? 'png' : compressed.contentType === 'image/webp' ? 'webp' : 'jpg';
+    const mediaId = `img-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+
+    // 1. Try Firebase Storage first with a short timeout
+    try {
+      const targetRef = storageRef(storage, `products/${safeProdId}/${mediaId}.${ext}`);
+      const downloadUrl = await Promise.race<string>([
+        uploadBytes(targetRef, compressed.blob, { contentType: compressed.contentType }).then(() =>
+          getDownloadURL(targetRef)
+        ),
+        new Promise<string>((_, reject) =>
+          window.setTimeout(() => reject(new Error('storage-timeout')), 4500)
+        ),
+      ]);
+      return { url: downloadUrl, provider: 'storage', previewUrl: downloadUrl };
+    } catch {
+      // 2. Fallback: store compressed image cleanly in /productMedia/{mediaId}
+      try {
+        await setDoc(doc(db, 'productMedia', mediaId), {
+          id: mediaId,
+          productId: safeProdId,
+          contentType: compressed.contentType,
+          dataUrl: compressed.dataUrl,
+          createdAt: serverTimestamp(),
+        });
+        mediaCache.set(mediaId, compressed.dataUrl);
+        return { url: `st-media://${mediaId}`, provider: 'cloud-db', previewUrl: compressed.dataUrl };
+      } catch (err) {
+        handleFirestoreError(auth, err, OperationType.CREATE, `productMedia/${mediaId}`);
+      }
+    }
   },
 
   // Admin Dashboard Data Loader
@@ -690,6 +845,30 @@ export const StyleTowerFB = {
       return id;
     } catch (err) {
       handleFirestoreError(auth, err, OperationType.WRITE, `products/${id}`);
+    }
+  },
+
+  async patchProductFields(
+    productId: string,
+    patch: { status?: string; stock?: number; featured?: boolean; isNewArrival?: boolean }
+  ) {
+    const update: Record<string, unknown> = { updatedAt: serverTimestamp() };
+    if (patch.status && ['Active', 'Draft', 'Out of Stock'].includes(patch.status)) {
+      update.status = patch.status;
+    }
+    if (typeof patch.stock === 'number' && Number.isFinite(patch.stock)) {
+      update.stock = Math.max(0, Math.min(1000000, Math.round(patch.stock)));
+    }
+    if (typeof patch.featured === 'boolean') {
+      update.featured = patch.featured;
+    }
+    if (typeof patch.isNewArrival === 'boolean') {
+      update.isNewArrival = patch.isNewArrival;
+    }
+    try {
+      await updateDoc(doc(db, 'products', productId), update);
+    } catch (err) {
+      handleFirestoreError(auth, err, OperationType.UPDATE, `products/${productId}`);
     }
   },
 

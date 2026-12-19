@@ -105,6 +105,19 @@
         "active": { "type": "boolean" }
       },
       "required": ["email", "active"]
+    },
+    "ProductMedia": {
+      "title": "ProductMedia",
+      "description": "Compressed product gallery image fallback stored when Firebase Storage bucket is unavailable.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "maxLength": 128 },
+        "contentType": { "type": "string", "enum": ["image/webp", "image/jpeg", "image/png"] },
+        "dataUrl": { "type": "string", "maxLength": 550000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "contentType", "dataUrl", "createdAt"]
     }
   },
   "firestore": {
@@ -131,6 +144,10 @@
     "/admins/{adminUid}": {
       "schema": { "$ref": "#/entities/AdminRecord" },
       "description": "Server/Console-managed admin role allowlist; client writes strictly denied."
+    },
+    "/productMedia/{mediaId}": {
+      "schema": { "$ref": "#/entities/ProductMedia" },
+      "description": "Publicly readable (get-only) compressed gallery images written solely by verified admins."
     }
   }
 }

@@ -67,6 +67,7 @@ service cloud.firestore {
           || data[key].matches('^http://.*')
           || data[key].matches('^/plates/[a-z0-9\\-]+\\.webp$')
           || data[key].matches('^/api/plates/[a-z0-9\\-]+\\.webp$')
+          || data[key].matches('^st-media://[a-zA-Z0-9_\\-]{4,64}$')
         )
       );
     }
@@ -172,6 +173,20 @@ service cloud.firestore {
         && data.userId == docUid
         && data.items is list && data.items.size() <= 30 && (data.items.size() == 0 || data.items[0] is map)
         && data.updatedAt is timestamp;
+    }
+
+    function isValidMedia(data, docId) {
+      return data.keys().hasAll(['id', 'dataUrl', 'contentType', 'createdAt'])
+        && data.keys().hasOnly(['id', 'productId', 'dataUrl', 'contentType', 'createdAt'])
+        && data.id == docId
+        && isValidId(data.id)
+        && isOptString(data, 'productId', 128)
+        && data.contentType in ['image/webp', 'image/jpeg', 'image/png']
+        && data.dataUrl is string
+        && data.dataUrl.size() >= 32
+        && data.dataUrl.size() <= 550000
+        && data.dataUrl.matches('^data:image/(webp|jpeg|png);base64,[A-Za-z0-9+/=]+$')
+        && data.createdAt is timestamp;
     }
 
     // ==================== COLLECTIONS ====================
@@ -302,6 +317,17 @@ service cloud.firestore {
       allow get: if isValidId(adminUid) && (isOwner(adminUid) || isAdmin());
       allow list: if isAdmin();
       allow write: if false;
+    }
+
+    // Compressed product gallery images (used automatically when Firebase Storage is unavailable)
+    match /productMedia/{mediaId} {
+      allow get: if isValidId(mediaId);
+      allow list: if false;
+      allow create, update: if isAdmin()
+        && isValidId(mediaId)
+        && isValidMedia(incoming(), mediaId)
+        && incoming().createdAt == request.time;
+      allow delete: if isAdmin() && isValidId(mediaId);
     }
   }
 }

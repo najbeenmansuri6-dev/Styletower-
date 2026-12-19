@@ -1536,33 +1536,47 @@
 
       .admin-shell {
         min-height: 100vh;
-        padding-top: 52px;
-        display: grid;
-        grid-template-columns: 240px 1fr;
+        padding: 60px 12px 36px;
+        max-width: 960px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
       }
 
       .admin-sidebar {
-        background: rgba(255, 255, 255, 0.72);
-        border-right: 1px solid var(--border);
-        padding: 28px 18px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 8px 10px;
         display: flex;
-        flex-direction: column;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
         gap: 6px;
+        box-shadow: var(--shadow-card);
+      }
+
+      .admin-nav-group {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px;
       }
 
       .admin-nav-btn {
-        display: flex;
+        display: inline-flex;
         align-items: center;
-        justify-content: space-between;
-        padding: 11px 14px;
-        border-radius: 10px;
-        border: 0;
+        gap: 4px;
+        padding: 5px 10px;
+        border-radius: 999px;
+        border: 1px solid transparent;
         background: transparent;
-        color: var(--ink);
-        font-size: 13.5px;
+        color: var(--muted);
+        font-size: 11.5px;
         font-weight: 500;
         cursor: pointer;
-        text-align: left;
+        white-space: nowrap;
       }
 
       .admin-nav-btn:hover {
@@ -1576,64 +1590,84 @@
       }
 
       .admin-main {
-        padding: 32px 36px 80px;
-        max-width: 1200px;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .admin-main h1 {
+        font-size: 15px !important;
+        font-weight: 600 !important;
+        margin: 0 !important;
+      }
+
+      .admin-main h2.panel-title {
+        font-size: 13px;
+        font-weight: 600;
+        margin: 0 0 8px;
       }
 
       .kpi-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-        gap: 16px;
-        margin-bottom: 28px;
+        grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+        gap: 8px;
+        margin-bottom: 2px;
       }
 
       .kpi-card {
         background: var(--surface);
         border: 1px solid var(--border);
-        border-radius: 16px;
-        padding: 20px;
+        border-radius: 10px;
+        padding: 9px 11px;
         box-shadow: var(--shadow-card);
       }
 
       .kpi-label {
-        font-size: 12px;
+        font-size: 10px;
         color: var(--muted);
         text-transform: uppercase;
-        letter-spacing: 0.08em;
+        letter-spacing: 0.06em;
       }
 
       .kpi-value {
-        font-size: 32px;
-        font-weight: 500;
-        margin-top: 8px;
+        font-size: 17px;
+        font-weight: 600;
+        margin-top: 2px;
         font-variant-numeric: tabular-nums;
       }
 
       .panel {
         background: var(--surface);
         border: 1px solid var(--border);
-        border-radius: 16px;
-        padding: 22px;
+        border-radius: 12px;
+        padding: 12px;
         box-shadow: var(--shadow-card);
-        margin-bottom: 22px;
+        margin-bottom: 0;
       }
 
       .panel-title {
-        font-size: 16px;
-        font-weight: 500;
-        margin: 0 0 14px;
+        font-size: 13px;
+        font-weight: 600;
+        margin: 0 0 8px;
+      }
+
+      .admin-compact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
       }
 
       .form-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 14px;
+        gap: 8px;
       }
 
       .form-field {
         display: flex;
         flex-direction: column;
-        gap: 6px;
+        gap: 3px;
       }
 
       .form-field.full {
@@ -1641,7 +1675,7 @@
       }
 
       .form-field label {
-        font-size: 12px;
+        font-size: 11px;
         font-weight: 500;
         color: var(--muted);
       }
@@ -1652,9 +1686,9 @@
         border: 1px solid var(--border-strong);
         background: var(--white);
         color: var(--ink);
-        border-radius: 8px;
-        padding: 10px 12px;
-        font-size: 13.5px;
+        border-radius: 7px;
+        padding: 6px 9px;
+        font-size: 12px;
         outline: none;
         transition: border-color 0.2s ease;
       }
@@ -1667,7 +1701,7 @@
 
       .textarea {
         resize: vertical;
-        min-height: 82px;
+        min-height: 46px;
       }
 
       .admin-table-wrap {
@@ -1677,30 +1711,102 @@
       .admin-table {
         width: 100%;
         border-collapse: collapse;
-        font-size: 13px;
+        font-size: 12px;
       }
 
       .admin-table th,
       .admin-table td {
         text-align: left;
-        padding: 12px 10px;
+        padding: 6px 7px;
         border-bottom: 1px solid var(--border);
         vertical-align: middle;
       }
 
       .admin-table th {
-        font-size: 11px;
+        font-size: 10px;
         text-transform: uppercase;
-        letter-spacing: 0.08em;
+        letter-spacing: 0.06em;
         color: var(--muted);
         font-weight: 600;
       }
 
       .table-thumb {
-        width: 44px;
-        height: 44px;
-        border-radius: 8px;
+        width: 30px;
+        height: 30px;
+        border-radius: 6px;
         background: var(--accent-soft);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        padding: 2px;
+        flex-shrink: 0;
+      }
+
+      .admin-topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 8px;
+      }
+
+      .admin-topbar p {
+        display: none;
+      }
+
+      .admin-topbar-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+
+      .admin-topbar .btn,
+      .admin-sidebar .btn {
+        padding: 5px 10px;
+        font-size: 11.5px;
+        border-radius: 7px;
+      }
+
+      .gallery-upload-zone {
+        border: 1.5px dashed var(--accent);
+        background: rgba(226, 210, 250, 0.25);
+        border-radius: 8px;
+        padding: 7px 8px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 2px;
+        cursor: pointer;
+        transition: border-color 0.2s ease, background 0.2s ease;
+      }
+
+      .gallery-upload-zone:hover,
+      .gallery-upload-zone.drag-over {
+        background: rgba(226, 210, 250, 0.48);
+        border-color: var(--ink);
+      }
+
+      .gallery-slot-card {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 8px;
+        background: var(--white);
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .gallery-slot-preview {
+        width: 100%;
+        height: 68px;
+        border-radius: 7px;
+        background: repeating-conic-gradient(#F8F5FD 0% 25%, #FFFFFF 0% 50%) 50% / 12px 12px;
+        border: 1px solid var(--border);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -1708,63 +1814,131 @@
         padding: 3px;
       }
 
-      .pipeline-steps {
+      .gallery-slot-preview img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        border-radius: 4px;
+      }
+
+      .gallery-slot-actions {
         display: flex;
         flex-wrap: wrap;
-        gap: 6px;
-        margin: 12px 0;
+        gap: 4px;
+        align-items: center;
       }
 
-      .pipeline-step {
-        font-size: 11px;
-        padding: 5px 10px;
-        border-radius: 999px;
-        background: #F4EEFD;
-        color: var(--muted);
-        border: 1px solid transparent;
+      .stock-stepper {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid var(--border-strong);
+        border-radius: 6px;
+        overflow: hidden;
+        background: var(--white);
       }
 
-      .pipeline-step.active {
+      .stock-stepper button {
+        border: 0;
+        background: transparent;
+        width: 21px;
+        height: 22px;
+        cursor: pointer;
+        font-size: 13px;
+        line-height: 1;
+        color: var(--ink);
+      }
+
+      .stock-stepper button:hover {
         background: var(--accent-soft);
         color: var(--accent);
+      }
+
+      .stock-stepper span {
+        min-width: 22px;
+        text-align: center;
+        font-size: 11.5px;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+        padding: 0 2px;
+      }
+
+      .admin-filter-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+
+      .admin-chip-btn {
+        border: 1px solid var(--border-strong);
+        background: var(--white);
+        color: var(--muted);
+        border-radius: 999px;
+        padding: 3px 9px;
+        font-size: 11px;
+        font-weight: 500;
+        cursor: pointer;
+      }
+
+      .admin-chip-btn.active {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: var(--white);
+      }
+
+      .star-toggle {
+        border: 1px solid var(--border-strong);
+        background: var(--white);
+        color: var(--muted);
+        border-radius: 6px;
+        padding: 2px 6px;
+        font-size: 11px;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .star-toggle.active {
+        background: var(--accent-soft);
         border-color: var(--accent);
+        color: var(--accent);
         font-weight: 600;
       }
 
-      .pipeline-step.done {
-        background: var(--success-soft);
-        color: var(--success);
+      .admin-sidebar-brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0 4px;
       }
 
-      .pipeline-step.failed {
-        background: var(--danger-soft);
+      .order-detail-box {
+        background: #FAF7FF;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 7px 9px;
+        margin-top: 6px;
+        font-size: 11.5px;
+        line-height: 1.4;
+      }
+
+      .upload-status-text {
+        font-size: 10.5px;
+        font-weight: 500;
+        color: var(--accent);
+        min-height: 12px;
+      }
+
+      .upload-status-text.err {
         color: var(--danger);
       }
 
-      .asset-preview-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 12px;
-        margin-top: 12px;
+      .upload-status-text.ok {
+        color: var(--success);
       }
 
-      .asset-box {
-        border: 1px dashed var(--border-strong);
-        border-radius: 12px;
-        padding: 10px;
-        background: repeating-conic-gradient(#F8F5FD 0% 25%, #FFFFFF 0% 50%) 50% / 14px 14px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 6px;
-        min-height: 150px;
-        justify-content: space-between;
-      }
-
-      .asset-box img {
-        max-width: 100%;
-        height: 104px;
-        object-fit: contain;
+      .mini-select {
+        padding: 3px 6px;
+        font-size: 11px;
+        border-radius: 6px;
       }
 
       .alert-box {
@@ -1961,23 +2135,25 @@
         }
 
         .admin-shell {
-          grid-template-columns: 1fr;
+          padding: 58px 8px 28px;
+          gap: 8px;
         }
 
         .admin-sidebar {
-          flex-direction: row;
-          overflow-x: auto;
-          border-right: 0;
-          border-bottom: 1px solid var(--border);
-          padding: 12px 14px;
+          padding: 7px 8px;
+          gap: 5px;
+        }
+
+        .admin-nav-btn {
+          padding: 4px 8px;
+          font-size: 11px;
         }
 
         .admin-main {
-          padding: 20px 16px 64px;
+          padding: 0;
         }
 
-        .form-grid,
-        .asset-preview-grid {
+        .admin-compact-grid {
           grid-template-columns: 1fr;
         }
       }
@@ -2205,10 +2381,15 @@
           }, 2800);
         }
 
+        function isStMediaUrl(url) {
+          return typeof url === 'string' && /^st-media:\/\/[a-zA-Z0-9_-]{4,64}$/.test(url.trim());
+        }
+
         function safeUrl(url) {
           if (typeof url !== 'string') return '';
           var trimmed = url.trim();
           if (/["'()\\]/.test(trimmed)) return '';
+          if (isStMediaUrl(trimmed)) return trimmed;
           if (trimmed.startsWith('/plates/')) {
             return /^\/plates\/[a-z0-9-]+\.webp$/i.test(trimmed) ? trimmed : '';
           }
@@ -2218,11 +2399,67 @@
           if (trimmed.startsWith('/api/media/')) {
             return /^\/api\/media\/[a-f0-9-]{8,64}\.(png|jpg|jpeg|webp)$/i.test(trimmed) ? trimmed : '';
           }
+          if (/^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(trimmed)) {
+            return trimmed;
+          }
           try {
             var u = new URL(trimmed);
             if (u.protocol === 'https:' || u.protocol === 'http:') return u.toString();
           } catch (e) {}
           return '';
+        }
+
+        function applyImgSrcResolved(imgEl, rawUrl) {
+          var clean = safeUrl(rawUrl);
+          if (!clean) {
+            imgEl.removeAttribute('src');
+            return;
+          }
+          if (!isStMediaUrl(clean)) {
+            imgEl.src = clean;
+            return;
+          }
+          var fb = window.StyleTowerFB;
+          if (fb && typeof fb.getCachedMediaUrl === 'function') {
+            var cached = fb.getCachedMediaUrl(clean);
+            if (cached) {
+              imgEl.src = cached;
+              return;
+            }
+          }
+          imgEl.setAttribute('data-st-media', clean);
+          whenFBReady().then(function (fbReady) {
+            return fbReady.resolveMediaUrl(clean);
+          }).then(function (resolved) {
+            if (resolved && imgEl.getAttribute('data-st-media') === clean) {
+              imgEl.src = resolved;
+            }
+          }).catch(function () {});
+        }
+
+        function applyBgResolved(targetEl, rawUrl) {
+          var clean = safeUrl(rawUrl);
+          if (!clean) return;
+          if (!isStMediaUrl(clean)) {
+            targetEl.style.backgroundImage = 'url("' + clean + '")';
+            return;
+          }
+          var fb = window.StyleTowerFB;
+          if (fb && typeof fb.getCachedMediaUrl === 'function') {
+            var cached = fb.getCachedMediaUrl(clean);
+            if (cached) {
+              targetEl.style.backgroundImage = 'url("' + cached + '")';
+              return;
+            }
+          }
+          targetEl.setAttribute('data-st-media', clean);
+          whenFBReady().then(function (fbReady) {
+            return fbReady.resolveMediaUrl(clean);
+          }).then(function (resolved) {
+            if (resolved && targetEl.getAttribute('data-st-media') === clean) {
+              targetEl.style.backgroundImage = 'url("' + resolved + '")';
+            }
+          }).catch(function () {});
         }
 
         var CATEGORIES = [
@@ -2281,11 +2518,14 @@
         var adminToken = '';
         var adminEmail = '';
         var adminConfigured = true;
-        var adminTab = 'overview';
+        var adminTab = 'all';
         var adminDashboard = null;
         var adminSearch = '';
         var adminFilterCategory = 'All';
         var adminFilterStatus = 'All';
+        var adminOrderFilter = 'All';
+        var adminOrderSearch = '';
+        var adminCustomerSearch = '';
         var adminRenderSeq = 0;
         var cartSyncTimer = null;
 
@@ -2408,14 +2648,22 @@
           } else {
             targetEl.style.width = boxW + 'px';
             targetEl.style.height = boxH + 'px';
-            targetEl.style.backgroundImage = 'url("' + url + '")';
             targetEl.style.backgroundSize = 'contain';
             targetEl.style.backgroundPosition = 'center';
+            applyBgResolved(targetEl, url);
           }
         }
 
         function createProductImgNode(product, maxHeight) {
           var url = safeUrl(product.packshotUrl || product.originalImageUrl);
+          if (!url) {
+            var placeholder = el('div', {
+              className: 'card-media-img',
+              style: 'display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted);width:' + Math.min(maxHeight || 120, 80) + 'px;height:' + Math.min(maxHeight || 120, 80) + 'px;',
+              text: 'No Img'
+            });
+            return placeholder;
+          }
           if (product.packshotCrop && product.packshotCrop.w > 0) {
             var c = product.packshotCrop;
             var targetH = maxHeight || 240;
@@ -2433,11 +2681,12 @@
           }
           var img = el('img', {
             className: 'card-media-img',
-            src: url,
             alt: product.name,
             loading: 'lazy'
           });
           img.style.maxHeight = (maxHeight || 240) + 'px';
+          img.style.objectFit = 'contain';
+          applyImgSrcResolved(img, url);
           return img;
         }
 
@@ -2519,10 +2768,10 @@
             if (!plateUrl) return;
             var img = el('img', {
               className: 'plate wear' + (i === current ? ' on' : ''),
-              src: plateUrl,
               alt: '',
               decoding: 'async'
             });
+            applyImgSrcResolved(img, plateUrl);
             img.style.zIndex = i === current ? '2' : '0';
             img.style.opacity = i === current ? '1' : '0';
             platesEl.appendChild(img);
@@ -3413,7 +3662,9 @@
           function renderStage() {
             stage.innerHTML = '';
             if (viewMode === 'model' && product.wearPlateUrl) {
-              stage.appendChild(el('img', { src: safeUrl(product.wearPlateUrl), alt: product.name + ' on model' }));
+              var qvImg = el('img', { alt: product.name + ' on model' });
+              applyImgSrcResolved(qvImg, product.wearPlateUrl);
+              stage.appendChild(qvImg);
             } else {
               stage.appendChild(createProductImgNode(product, 300));
             }
@@ -3752,65 +4003,171 @@
           if (seq !== adminRenderSeq) return;
           adminView.innerHTML = '';
 
-          var sidebar = el('aside', { className: 'admin-sidebar' }, [
-            el('div', { style: 'padding:0 12px 14px;border-bottom:1px solid var(--border);margin-bottom:8px;' }, [
-              el('div', { style: 'font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent);font-weight:600;', text: 'Style Tower Admin' }),
-              el('div', { style: 'font-size:12.5px;color:var(--muted);margin-top:4px;overflow:hidden;text-overflow:ellipsis;', text: (fbUser && fbUser.email) || adminEmail || 'Administrator' })
+          var ordersList = adminDashboard.orders || [];
+          var revenue = ordersList.filter(function (o) { return o.status !== 'Cancelled'; }).reduce(function (sum, o) { return sum + (Number(o.total) || 0); }, 0);
+          var lowStockCount = (adminDashboard.products || []).filter(function (p) { return p.stock <= 5; }).length;
+          var s = adminDashboard.stats;
+
+          var headerBar = el('div', { className: 'admin-sidebar' }, [
+            el('div', { className: 'admin-sidebar-brand' }, [
+              el('span', { style: 'font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);font-weight:700;', text: 'Style Tower Admin' }),
+              el('span', { style: 'font-size:11px;color:var(--muted);', text: (fbUser && fbUser.email) || adminEmail || '' })
             ]),
-            el('button', {
-              type: 'button',
-              className: 'admin-nav-btn' + (adminTab === 'overview' ? ' active' : ''),
-              text: 'Overview',
-              onClick: function () { adminTab = 'overview'; renderAdminView(); }
-            }),
-            el('button', {
-              type: 'button',
-              className: 'admin-nav-btn' + (adminTab === 'products' ? ' active' : ''),
-              text: 'Products (' + adminDashboard.stats.totalProducts + ')',
-              onClick: function () { adminTab = 'products'; renderAdminView(); }
-            }),
-            el('button', {
-              type: 'button',
-              className: 'admin-nav-btn' + (adminTab === 'categories' ? ' active' : ''),
-              text: 'Categories (' + adminDashboard.stats.totalCategories + ')',
-              onClick: function () { adminTab = 'categories'; renderAdminView(); }
-            }),
-            el('button', {
-              type: 'button',
-              className: 'admin-nav-btn' + (adminTab === 'orders' ? ' active' : ''),
-              text: 'Orders (' + adminDashboard.stats.totalOrders + ')',
-              onClick: function () { adminTab = 'orders'; renderAdminView(); }
-            }),
-            el('button', {
-              type: 'button',
-              className: 'admin-nav-btn' + (adminTab === 'customers' ? ' active' : ''),
-              text: 'Customers (' + adminDashboard.stats.totalCustomers + ')',
-              onClick: function () { adminTab = 'customers'; renderAdminView(); }
-            }),
-            el('button', {
-              type: 'button',
-              className: 'admin-nav-btn',
-              style: 'margin-top:auto;color:var(--danger);',
-              text: 'Sign Out',
-              onClick: async function () {
-                if (window.StyleTowerFB) await window.StyleTowerFB.signOut().catch(function () {});
-                adminToken = '';
-                adminEmail = '';
-                adminDashboard = null;
-                showToast('Signed out');
-                navigate('/login');
-              }
-            })
+            el('div', { className: 'admin-nav-group' }, [
+              el('button', {
+                type: 'button',
+                className: 'admin-nav-btn' + (adminTab === 'all' ? ' active' : ''),
+                text: 'All',
+                onClick: function () { adminTab = 'all'; renderAdminView(); }
+              }),
+              el('button', {
+                type: 'button',
+                className: 'admin-nav-btn' + (adminTab === 'products' ? ' active' : ''),
+                text: 'Products (' + s.totalProducts + ')',
+                onClick: function () { adminTab = 'products'; renderAdminView(); }
+              }),
+              el('button', {
+                type: 'button',
+                className: 'admin-nav-btn' + (adminTab === 'categories' ? ' active' : ''),
+                text: 'Categories (' + s.totalCategories + ')',
+                onClick: function () { adminTab = 'categories'; renderAdminView(); }
+              }),
+              el('button', {
+                type: 'button',
+                className: 'admin-nav-btn' + (adminTab === 'orders' ? ' active' : ''),
+                text: 'Orders (' + s.totalOrders + ')',
+                onClick: function () { adminTab = 'orders'; renderAdminView(); }
+              }),
+              el('button', {
+                type: 'button',
+                className: 'admin-nav-btn' + (adminTab === 'customers' ? ' active' : ''),
+                text: 'Customers (' + s.totalCustomers + ')',
+                onClick: function () { adminTab = 'customers'; renderAdminView(); }
+              })
+            ]),
+            el('div', { className: 'admin-nav-group' }, [
+              el('button', {
+                type: 'button',
+                className: 'btn btn-primary',
+                text: '+ Add',
+                onClick: function () { openProductEditor(null); }
+              }),
+              el('button', {
+                type: 'button',
+                className: 'btn btn-outline',
+                text: 'Store',
+                onClick: function () { navigate('/'); }
+              }),
+              el('button', {
+                type: 'button',
+                className: 'btn btn-outline',
+                text: '↻',
+                title: 'Refresh',
+                onClick: function () { renderAdminView(); }
+              }),
+              el('button', {
+                type: 'button',
+                className: 'btn btn-outline',
+                style: 'color:var(--danger);',
+                text: 'Out',
+                onClick: async function () {
+                  if (window.StyleTowerFB) await window.StyleTowerFB.signOut().catch(function () {});
+                  adminToken = '';
+                  adminEmail = '';
+                  adminDashboard = null;
+                  showToast('Signed out');
+                  navigate('/login');
+                }
+              })
+            ])
+          ]);
+
+          var kpiStrip = el('div', { className: 'kpi-grid' }, [
+            el('div', { className: 'kpi-card' }, [el('div', { className: 'kpi-label', text: 'Revenue' }), el('div', { className: 'kpi-value', text: formatINR(revenue) })]),
+            el('div', { className: 'kpi-card' }, [el('div', { className: 'kpi-label', text: 'Products' }), el('div', { className: 'kpi-value', text: String(s.activeProducts) + '/' + String(s.totalProducts) })]),
+            el('div', { className: 'kpi-card' }, [el('div', { className: 'kpi-label', text: 'Low Stock' }), el('div', { className: 'kpi-value', text: String(lowStockCount) })]),
+            el('div', { className: 'kpi-card' }, [el('div', { className: 'kpi-label', text: 'Orders' }), el('div', { className: 'kpi-value', text: String(s.totalOrders) })]),
+            el('div', { className: 'kpi-card' }, [el('div', { className: 'kpi-label', text: 'Customers' }), el('div', { className: 'kpi-value', text: String(s.totalCustomers) })])
           ]);
 
           var main = el('main', { className: 'admin-main' });
-          if (adminTab === 'overview') renderAdminOverview(main);
-          else if (adminTab === 'products') renderAdminProducts(main);
-          else if (adminTab === 'categories') renderAdminCategories(main);
-          else if (adminTab === 'customers') renderAdminCustomers(main);
-          else renderAdminOrders(main);
+          main.appendChild(kpiStrip);
 
-          adminView.appendChild(el('div', { className: 'admin-shell' }, [sidebar, main]));
+          if (adminTab === 'all') {
+            var prodSec = el('div');
+            renderAdminProducts(prodSec);
+            main.appendChild(prodSec);
+
+            var catSec = el('div');
+            renderAdminCategories(catSec);
+
+            var ordSec = el('div');
+            renderAdminOrders(ordSec);
+
+            var custSec = el('div');
+            renderAdminCustomers(custSec);
+
+            main.appendChild(el('div', { className: 'admin-compact-grid' }, [catSec, custSec]));
+            main.appendChild(ordSec);
+
+            if (s.totalProducts === 0) {
+              var seedQuickBtn = el('button', {
+                className: 'btn btn-outline',
+                style: 'padding:5px 10px;font-size:11.5px;',
+                type: 'button',
+                text: 'Seed 4 Starter Jackets',
+                onClick: async function () {
+                  seedQuickBtn.disabled = true;
+                  try {
+                    var fb = await whenFBReady();
+                    var res = await fb.seedStarterCatalogue();
+                    showToast('Added ' + res.addedProducts + ' products & ' + res.addedCategories + ' categories');
+                    await fetchCatalog();
+                    await renderAdminView();
+                  } catch (err) {
+                    showToast(err.message || 'Seed failed');
+                    seedQuickBtn.disabled = false;
+                  }
+                }
+              });
+              main.appendChild(el('div', { className: 'panel', style: 'display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;' }, [
+                el('span', { style: 'font-size:12px;color:var(--muted);', text: 'Database is empty — add your first product above or load starter items.' }),
+                seedQuickBtn
+              ]));
+            }
+          } else if (adminTab === 'products') {
+            renderAdminProducts(main);
+          } else if (adminTab === 'categories') {
+            renderAdminCategories(main);
+          } else if (adminTab === 'customers') {
+            renderAdminCustomers(main);
+          } else {
+            renderAdminOrders(main);
+          }
+
+          adminView.appendChild(el('div', { className: 'admin-shell' }, [headerBar, main]));
+        }
+
+        function getLiveAdminCategories() {
+          var seen = {};
+          var list = [];
+          if (adminDashboard && Array.isArray(adminDashboard.categories)) {
+            adminDashboard.categories.forEach(function (c) {
+              var n = String(c.name || '').trim();
+              if (n && !seen[n]) {
+                seen[n] = true;
+                list.push(n);
+              }
+            });
+          }
+          ADMIN_CATEGORIES.forEach(function (n) {
+            if (n && !seen[n]) {
+              seen[n] = true;
+              list.push(n);
+            }
+          });
+          if (!list.length) list.push('Puffer Jackets');
+          return list;
         }
 
         // =================== UNIFIED LOGIN PAGE (/login) ===================
@@ -4268,50 +4625,61 @@
 
         function renderAdminOverview(container) {
           var s = adminDashboard.stats;
-          var integ = adminDashboard.integrations || {};
+          var orders = adminDashboard.orders || [];
+          var revenue = orders.filter(function (o) { return o.status !== 'Cancelled'; }).reduce(function (sum, o) { return sum + (Number(o.total) || 0); }, 0);
+          var pendingOrders = orders.filter(function (o) { return o.status === 'Placed' || o.status === 'Confirmed'; }).length;
+          var lowStockItems = (adminDashboard.products || []).filter(function (p) { return p.stock <= 5; }).sort(function (a, b) { return a.stock - b.stock; });
 
           container.appendChild(
-            el('div', { style: 'display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:24px;' }, [
+            el('div', { className: 'admin-topbar' }, [
               el('div', null, [
                 el('h1', { style: 'margin:0;font-size:28px;font-weight:500;', text: 'Dashboard Overview' }),
-                el('p', { style: 'margin:4px 0 0;color:var(--muted);font-size:13.5px;', text: 'Live inventory and processing status for your Style Tower storefront.' })
+                el('p', { style: 'margin:4px 0 0;color:var(--muted);font-size:13.5px;', text: 'Live inventory, orders, and sales summary for Style Tower.' })
               ]),
-              el('button', {
-                className: 'btn btn-primary',
-                type: 'button',
-                text: '+ Add New Product',
-                onClick: function () { openProductEditor(null); }
-              })
+              el('div', { className: 'admin-topbar-actions' }, [
+                el('button', {
+                  className: 'btn btn-outline',
+                  type: 'button',
+                  text: 'Refresh',
+                  onClick: function () { renderAdminView(); }
+                }),
+                el('button', {
+                  className: 'btn btn-primary',
+                  type: 'button',
+                  text: '+ Add Product',
+                  onClick: function () { openProductEditor(null); }
+                })
+              ])
             ])
           );
 
           container.appendChild(
             el('div', { className: 'kpi-grid' }, [
-              el('div', { className: 'kpi-card' }, [el('div', { className: 'kpi-label', text: 'Total Products' }), el('div', { className: 'kpi-value', text: String(s.totalProducts) })]),
-              el('div', { className: 'kpi-card' }, [el('div', { className: 'kpi-label', text: 'Active Products' }), el('div', { className: 'kpi-value', text: String(s.activeProducts) })]),
-              el('div', { className: 'kpi-card' }, [el('div', { className: 'kpi-label', text: 'Out of Stock' }), el('div', { className: 'kpi-value', text: String(s.outOfStockProducts) })]),
-              el('div', { className: 'kpi-card' }, [el('div', { className: 'kpi-label', text: 'Categories' }), el('div', { className: 'kpi-value', text: String(s.totalCategories) })])
+              el('div', { className: 'kpi-card' }, [el('div', { className: 'kpi-label', text: 'Total Revenue' }), el('div', { className: 'kpi-value', text: formatINR(revenue) })]),
+              el('div', { className: 'kpi-card' }, [el('div', { className: 'kpi-label', text: 'Active Orders' }), el('div', { className: 'kpi-value', text: String(pendingOrders) })]),
+              el('div', { className: 'kpi-card' }, [el('div', { className: 'kpi-label', text: 'Active Products' }), el('div', { className: 'kpi-value', text: String(s.activeProducts) + ' / ' + String(s.totalProducts) })]),
+              el('div', { className: 'kpi-card' }, [el('div', { className: 'kpi-label', text: 'Low / Out of Stock' }), el('div', { className: 'kpi-value', text: String(lowStockItems.length) })]),
+              el('div', { className: 'kpi-card' }, [el('div', { className: 'kpi-label', text: 'Customers' }), el('div', { className: 'kpi-value', text: String(s.totalCustomers) })])
             ])
           );
 
-          // Safe non-destructive starter seed button
           var seedBtn = el('button', {
             className: 'btn btn-outline',
             type: 'button',
-            text: 'Seed Starter Catalogue (Skips Existing)',
+            text: 'Seed Starter Catalogue',
             onClick: async function () {
               seedBtn.disabled = true;
-              seedBtn.textContent = 'Seeding...';
+              seedBtn.textContent = 'Syncing...';
               try {
                 var fb = await whenFBReady();
                 var res = await fb.seedStarterCatalogue();
-                showToast('Added ' + res.addedProducts + ' products & ' + res.addedCategories + ' categories (existing kept untouched)');
+                showToast('Added ' + res.addedProducts + ' products & ' + res.addedCategories + ' categories');
                 await fetchCatalog();
                 await renderAdminView();
               } catch (err) {
-                showToast(err.message || 'Seed failed — check Firestore rules');
+                showToast(err.message || 'Sync failed — check Firestore rules');
                 seedBtn.disabled = false;
-                seedBtn.textContent = 'Seed Starter Catalogue (Skips Existing)';
+                seedBtn.textContent = 'Seed Starter Catalogue';
               }
             }
           });
@@ -4319,70 +4687,149 @@
           container.appendChild(
             el('div', { className: 'panel', style: 'display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;' }, [
               el('div', null, [
-                el('h2', { className: 'panel-title', style: 'margin-bottom:4px;', text: 'Starter Catalogue Sync' }),
-                el('div', { style: 'font-size:13px;color:var(--muted);', text: 'Adds missing Style Tower starter products and categories without overwriting existing records. Orders: ' + (s.totalOrders || 0) + ' · Customers: ' + (s.totalCustomers || 0) })
+                el('h2', { className: 'panel-title', style: 'margin-bottom:4px;', text: 'Quick Catalogue Setup' }),
+                el('div', { style: 'font-size:13px;color:var(--muted);', text: 'Adds missing starter jackets and categories without overwriting any existing items.' })
               ]),
-              seedBtn
+              el('div', { style: 'display:flex;gap:8px;flex-wrap:wrap;' }, [
+                seedBtn,
+                el('button', {
+                  className: 'btn btn-outline',
+                  type: 'button',
+                  text: 'Manage Orders',
+                  onClick: function () { adminTab = 'orders'; renderAdminView(); }
+                })
+              ])
             ])
           );
 
-          var uploadsList = el('div', { style: 'display:flex;flex-direction:column;gap:10px;' });
-          adminDashboard.recentUploads.forEach(function (p) {
-            uploadsList.appendChild(
-              el('div', { style: 'display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);' }, [
-                el('div', { style: 'display:flex;align-items:center;gap:10px;' }, [
-                  el('div', { className: 'table-thumb' }, [createProductImgNode(p, 36)]),
+          var recentOrdersWrap = el('div', { style: 'display:flex;flex-direction:column;gap:8px;' });
+          if (!orders.length) {
+            recentOrdersWrap.appendChild(el('div', { style: 'font-size:13px;color:var(--muted);padding:12px 0;', text: 'No orders placed yet.' }));
+          } else {
+            orders.slice(0, 5).forEach(function (o) {
+              recentOrdersWrap.appendChild(
+                el('div', { style: 'display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);' }, [
                   el('div', null, [
-                    el('div', { style: 'font-size:13.5px;font-weight:500;', text: p.name }),
-                    el('div', { style: 'font-size:11.5px;color:var(--muted);', text: p.sku + ' · ' + p.category })
-                  ])
-                ]),
-                el('span', { style: 'font-size:13px;font-variant-numeric:tabular-nums;', text: formatINR(p.price) })
-              ])
-            );
-          });
+                    el('div', { style: 'font-size:13px;font-weight:500;', text: o.customerName + ' · ' + o.id }),
+                    el('div', { style: 'font-size:11.5px;color:var(--muted);', text: new Date(o.createdAt).toLocaleDateString('en-IN') + ' · ' + o.status })
+                  ]),
+                  el('strong', { style: 'font-size:13px;font-variant-numeric:tabular-nums;', text: formatINR(o.total) })
+                ])
+              );
+            });
+          }
 
-          var updatesList = el('div', { style: 'display:flex;flex-direction:column;gap:10px;' });
-          adminDashboard.recentUpdates.forEach(function (p) {
-            updatesList.appendChild(
-              el('div', { style: 'display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);' }, [
-                el('div', null, [
-                  el('div', { style: 'font-size:13.5px;font-weight:500;', text: p.name }),
-                  el('div', { style: 'font-size:11.5px;color:var(--muted);', text: 'Updated ' + new Date(p.updatedAt).toLocaleString('en-IN') })
-                ]),
-                el('span', {
-                  className: 'badge ' + (p.status === 'Active' ? 'badge-success' : p.status === 'Draft' ? 'badge-warn' : 'badge-danger'),
-                  text: p.status
-                })
-              ])
-            );
-          });
+          var lowStockWrap = el('div', { style: 'display:flex;flex-direction:column;gap:8px;' });
+          if (!lowStockItems.length) {
+            lowStockWrap.appendChild(el('div', { style: 'font-size:13px;color:var(--muted);padding:12px 0;', text: 'All products are well stocked.' }));
+          } else {
+            lowStockItems.slice(0, 5).forEach(function (p) {
+              lowStockWrap.appendChild(
+                el('div', { style: 'display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);' }, [
+                  el('div', { style: 'display:flex;align-items:center;gap:10px;' }, [
+                    el('div', { className: 'table-thumb' }, [createProductImgNode(p, 36)]),
+                    el('div', null, [
+                      el('div', { style: 'font-size:13px;font-weight:500;', text: p.name }),
+                      el('div', { style: 'font-size:11.5px;color:var(--muted);', text: p.category })
+                    ])
+                  ]),
+                  el('button', {
+                    type: 'button',
+                    className: 'badge ' + (p.stock <= 0 ? 'badge-danger' : 'badge-warn'),
+                    style: 'border:0;cursor:pointer;',
+                    text: p.stock <= 0 ? 'Out of stock' : p.stock + ' left',
+                    onClick: function () { openProductEditor(p); }
+                  })
+                ])
+              );
+            });
+          }
 
           container.appendChild(
             el('div', { className: 'form-grid' }, [
-              el('div', { className: 'panel' }, [el('h2', { className: 'panel-title', text: 'Recent Product Uploads' }), uploadsList]),
-              el('div', { className: 'panel' }, [el('h2', { className: 'panel-title', text: 'Recent Product Updates' }), updatesList])
+              el('div', { className: 'panel' }, [el('h2', { className: 'panel-title', text: 'Recent Orders' }), recentOrdersWrap]),
+              el('div', { className: 'panel' }, [el('h2', { className: 'panel-title', text: 'Low Stock Alerts' }), lowStockWrap])
+            ])
+          );
+
+          var uploadsList = el('div', { style: 'display:flex;flex-direction:column;gap:8px;' });
+          if (!adminDashboard.recentUploads.length) {
+            uploadsList.appendChild(el('div', { style: 'font-size:13px;color:var(--muted);padding:12px 0;', text: 'No products added yet. Tap + Add Product to upload from your gallery.' }));
+          } else {
+            adminDashboard.recentUploads.forEach(function (p) {
+              uploadsList.appendChild(
+                el('div', { style: 'display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);' }, [
+                  el('div', { style: 'display:flex;align-items:center;gap:10px;' }, [
+                    el('div', { className: 'table-thumb' }, [createProductImgNode(p, 36)]),
+                    el('div', null, [
+                      el('div', { style: 'font-size:13.5px;font-weight:500;', text: p.name }),
+                      el('div', { style: 'font-size:11.5px;color:var(--muted);', text: (p.sku || 'No SKU') + ' · ' + p.category })
+                    ])
+                  ]),
+                  el('span', { style: 'font-size:13px;font-variant-numeric:tabular-nums;', text: formatINR(p.price) })
+                ])
+              );
+            });
+          }
+
+          var updatesList = el('div', { style: 'display:flex;flex-direction:column;gap:8px;' });
+          if (!adminDashboard.recentUpdates.length) {
+            updatesList.appendChild(el('div', { style: 'font-size:13px;color:var(--muted);padding:12px 0;', text: 'Recent edits will appear here.' }));
+          } else {
+            adminDashboard.recentUpdates.forEach(function (p) {
+              updatesList.appendChild(
+                el('div', { style: 'display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);' }, [
+                  el('div', null, [
+                    el('div', { style: 'font-size:13.5px;font-weight:500;', text: p.name }),
+                    el('div', { style: 'font-size:11.5px;color:var(--muted);', text: 'Updated ' + new Date(p.updatedAt).toLocaleString('en-IN') })
+                  ]),
+                  el('span', {
+                    className: 'badge ' + (p.status === 'Active' ? 'badge-success' : p.status === 'Draft' ? 'badge-warn' : 'badge-danger'),
+                    text: p.status
+                  })
+                ])
+              );
+            });
+          }
+
+          container.appendChild(
+            el('div', { className: 'form-grid' }, [
+              el('div', { className: 'panel' }, [el('h2', { className: 'panel-title', text: 'Recent Products' }), uploadsList]),
+              el('div', { className: 'panel' }, [el('h2', { className: 'panel-title', text: 'Recent Updates' }), updatesList])
             ])
           );
         }
 
         function renderAdminProducts(container) {
+          var liveCats = getLiveAdminCategories();
           container.appendChild(
-            el('div', { style: 'display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px;' }, [
-              el('h1', { style: 'margin:0;font-size:28px;font-weight:500;', text: 'Product Management' }),
-              el('button', {
-                className: 'btn btn-primary',
-                type: 'button',
-                text: '+ Add Product',
-                onClick: function () { openProductEditor(null); }
-              })
+            el('div', { className: 'admin-topbar' }, [
+              el('div', null, [
+                el('h1', { style: 'margin:0;font-size:28px;font-weight:500;', text: 'Products' }),
+                el('p', { style: 'margin:4px 0 0;color:var(--muted);font-size:13px;', text: 'Upload from gallery, adjust stock inline, toggle status, or duplicate items.' })
+              ]),
+              el('div', { className: 'admin-topbar-actions' }, [
+                el('button', {
+                  className: 'btn btn-outline',
+                  type: 'button',
+                  text: 'Refresh',
+                  onClick: function () { renderAdminView(); }
+                }),
+                el('button', {
+                  className: 'btn btn-primary',
+                  type: 'button',
+                  text: '+ Add Product',
+                  onClick: function () { openProductEditor(null); }
+                })
+              ])
             ])
           );
 
           var searchIn = el('input', {
             className: 'input',
+            style: 'flex:1;min-width:180px;',
             type: 'search',
-            placeholder: 'Search name or SKU...',
+            placeholder: 'Search name, SKU, or category...',
             value: adminSearch,
             onInput: function () {
               adminSearch = searchIn.value;
@@ -4396,7 +4843,7 @@
               adminFilterCategory = catSel.value;
               renderTableRows();
             }
-          }, ['All'].concat(ADMIN_CATEGORIES).map(function (c) {
+          }, ['All'].concat(liveCats).map(function (c) {
             return el('option', { value: c, selected: c === adminFilterCategory, text: c });
           }));
 
@@ -4418,27 +4865,80 @@
             var filtered = adminDashboard.products.filter(function (p) {
               if (adminFilterCategory !== 'All' && p.category !== adminFilterCategory) return false;
               if (adminFilterStatus !== 'All' && p.status !== adminFilterStatus) return false;
-              if (q && !p.name.toLowerCase().includes(q) && !p.sku.toLowerCase().includes(q)) return false;
+              if (q && !(p.name || '').toLowerCase().includes(q) && !(p.sku || '').toLowerCase().includes(q) && !(p.category || '').toLowerCase().includes(q)) return false;
               return true;
             });
 
             if (filtered.length === 0) {
               tbody.appendChild(el('tr', null, [
-                el('td', { colspan: '7', style: 'text-align:center;color:var(--muted);padding:32px;', text: 'No matching products.' })
+                el('td', { colspan: '7', style: 'text-align:center;color:var(--muted);padding:36px;', text: 'No products found. Tap "+ Add Product" to upload your first item.' })
               ]));
               return;
             }
 
             filtered.forEach(function (p) {
-              var badgeCls = p.status === 'Active' ? 'badge-success' : p.status === 'Draft' ? 'badge-warn' : 'badge-danger';
+              var stockLabel = el('span', { text: String(p.stock) });
+              async function changeStock(delta) {
+                var next = Math.max(0, (Number(p.stock) || 0) + delta);
+                p.stock = next;
+                stockLabel.textContent = String(next);
+                try {
+                  var fb = await whenFBReady();
+                  await fb.patchProductFields(p.id, { stock: next });
+                  await fetchCatalog();
+                } catch (err) {
+                  showToast(err.message || 'Stock update failed');
+                  renderAdminView();
+                }
+              }
+
+              var rowStatusSel = el('select', {
+                className: 'mini-select',
+                onChange: async function () {
+                  var nextStatus = rowStatusSel.value;
+                  try {
+                    var fb = await whenFBReady();
+                    await fb.patchProductFields(p.id, { status: nextStatus });
+                    p.status = nextStatus;
+                    showToast(p.name + ' → ' + nextStatus);
+                    await fetchCatalog();
+                  } catch (err) {
+                    showToast(err.message || 'Status update failed');
+                    rowStatusSel.value = p.status;
+                  }
+                }
+              }, ['Active', 'Draft', 'Out of Stock'].map(function (st) {
+                return el('option', { value: st, selected: st === p.status, text: st });
+              }));
+
+              var featBtn = el('button', {
+                type: 'button',
+                className: 'star-toggle' + (p.featured ? ' active' : ''),
+                title: 'Toggle Featured on Homepage',
+                text: p.featured ? '★ Featured' : '☆ Feature',
+                onClick: async function () {
+                  var nextFeat = !p.featured;
+                  try {
+                    var fb = await whenFBReady();
+                    await fb.patchProductFields(p.id, { featured: nextFeat });
+                    p.featured = nextFeat;
+                    featBtn.className = 'star-toggle' + (nextFeat ? ' active' : '');
+                    featBtn.textContent = nextFeat ? '★ Featured' : '☆ Feature';
+                    await fetchCatalog();
+                  } catch (err) {
+                    showToast(err.message || 'Update failed');
+                  }
+                }
+              });
+
               tbody.appendChild(
                 el('tr', null, [
                   el('td', null, [
-                    el('div', { style: 'display:flex;align-items:center;gap:10px;' }, [
+                    el('div', { style: 'display:flex;align-items:center;gap:10px;min-width:170px;' }, [
                       el('div', { className: 'table-thumb' }, [createProductImgNode(p, 38)]),
                       el('div', null, [
                         el('div', { style: 'font-weight:500;', text: p.name }),
-                        el('div', { style: 'font-size:11px;color:var(--muted);', text: p.sku })
+                        el('div', { style: 'font-size:11px;color:var(--muted);', text: (p.sku || 'No SKU') })
                       ])
                     ])
                   ]),
@@ -4447,22 +4947,37 @@
                     el('div', { style: 'font-weight:500;font-variant-numeric:tabular-nums;', text: formatINR(p.price) }),
                     p.discountPercent > 0 ? el('div', { style: 'font-size:11px;color:var(--accent);', text: p.discountPercent + '% off' }) : null
                   ]),
-                  el('td', { text: String(p.stock) }),
-                  el('td', null, [el('span', { className: 'badge ' + badgeCls, text: p.status })]),
                   el('td', null, [
-                    el('span', {
-                      className: 'badge ' + (p.wearPlateUrl ? 'badge-success' : 'badge-warn'),
-                      text: p.wearPlateUrl ? 'Try-On Ready' : 'Pending Plate'
-                    })
+                    el('div', { className: 'stock-stepper' }, [
+                      el('button', { type: 'button', 'aria-label': 'Decrease stock', text: '−', onClick: function () { changeStock(-1); } }),
+                      stockLabel,
+                      el('button', { type: 'button', 'aria-label': 'Increase stock', text: '+', onClick: function () { changeStock(1); } })
+                    ])
                   ]),
+                  el('td', null, [rowStatusSel]),
+                  el('td', null, [featBtn]),
                   el('td', null, [
-                    el('div', { style: 'display:flex;gap:6px;' }, [
+                    el('div', { style: 'display:flex;gap:6px;flex-wrap:wrap;' }, [
                       el('button', {
                         className: 'btn btn-outline',
                         style: 'padding:6px 10px;font-size:12px;',
                         type: 'button',
                         text: 'Edit',
                         onClick: function () { openProductEditor(p); }
+                      }),
+                      el('button', {
+                        className: 'btn btn-outline',
+                        style: 'padding:6px 10px;font-size:12px;',
+                        type: 'button',
+                        text: 'Copy',
+                        onClick: function () {
+                          var copy = Object.assign({}, p, {
+                            id: '',
+                            name: p.name + ' Copy',
+                            sku: (p.sku || 'ST') + '-COPY'
+                          });
+                          openProductEditor(copy, true);
+                        }
                       }),
                       el('button', {
                         className: 'btn btn-danger',
@@ -4489,10 +5004,10 @@
                     el('tr', null, [
                       el('th', { text: 'Product' }),
                       el('th', { text: 'Category' }),
-                      el('th', { text: 'Price (INR)' }),
+                      el('th', { text: 'Price' }),
                       el('th', { text: 'Stock' }),
                       el('th', { text: 'Status' }),
-                      el('th', { text: 'Virtual Try-On' }),
+                      el('th', { text: 'Homepage' }),
                       el('th', { text: 'Actions' })
                     ])
                   ]),
@@ -4504,9 +5019,28 @@
         }
 
         function renderAdminCategories(container) {
-          container.appendChild(el('h1', { style: 'margin:0 0 20px;font-size:28px;font-weight:500;', text: 'Categories' }));
+          container.appendChild(
+            el('div', { className: 'admin-topbar' }, [
+              el('h1', { style: 'margin:0;font-size:28px;font-weight:500;', text: 'Categories' }),
+              el('button', { className: 'btn btn-outline', type: 'button', text: 'Refresh', onClick: function () { renderAdminView(); } })
+            ])
+          );
+          var editingCatId = null;
           var nameIn = el('input', { className: 'input', type: 'text', placeholder: 'e.g. Leather Jackets', required: true });
           var orderIn = el('input', { className: 'input', type: 'number', min: '0', value: String((adminDashboard.categories || []).length + 1) });
+          var submitCatBtn = el('button', { className: 'btn btn-primary', type: 'submit', text: '+ Add Category' });
+          var cancelEditBtn = el('button', {
+            className: 'btn btn-outline hidden',
+            type: 'button',
+            text: 'Cancel',
+            onClick: function () {
+              editingCatId = null;
+              nameIn.value = '';
+              orderIn.value = String((adminDashboard.categories || []).length + 1);
+              submitCatBtn.textContent = '+ Add Category';
+              cancelEditBtn.classList.add('hidden');
+            }
+          });
           var addForm = el('form', {
             className: 'panel',
             style: 'display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;',
@@ -4514,9 +5048,10 @@
               e.preventDefault();
               try {
                 var fb = await whenFBReady();
-                await fb.saveCategory(nameIn.value, Number(orderIn.value) || 0);
+                await fb.saveCategory(nameIn.value, Number(orderIn.value) || 0, editingCatId || undefined);
                 nameIn.value = '';
-                showToast('Category saved');
+                showToast(editingCatId ? 'Category updated' : 'Category saved');
+                editingCatId = null;
                 await fetchCatalog();
                 await renderAdminView();
               } catch (err) {
@@ -4526,131 +5061,239 @@
           }, [
             el('div', { className: 'form-field', style: 'flex:1;min-width:200px;' }, [el('label', { text: 'Category Name' }), nameIn]),
             el('div', { className: 'form-field', style: 'width:110px;' }, [el('label', { text: 'Sort Order' }), orderIn]),
-            el('button', { className: 'btn btn-primary', type: 'submit', text: '+ Add Category' })
+            submitCatBtn,
+            cancelEditBtn
           ]);
           container.appendChild(addForm);
 
           var cats = adminDashboard.categories || [];
           if (!cats.length) {
-            container.appendChild(el('div', { className: 'panel', style: 'text-align:center;color:var(--muted);padding:36px;', text: 'No categories added yet. Add one above or seed the starter catalogue from Overview.' }));
+            container.appendChild(el('div', { className: 'panel', style: 'text-align:center;color:var(--muted);padding:36px;', text: 'No categories added yet. Add one above or seed starter categories from Overview.' }));
             return;
           }
+          var productCounts = {};
+          (adminDashboard.products || []).forEach(function (p) {
+            productCounts[p.category] = (productCounts[p.category] || 0) + 1;
+          });
           var tbody = el('tbody');
           cats.forEach(function (c) {
             tbody.appendChild(el('tr', null, [
               el('td', { style: 'font-weight:500;', text: c.name }),
               el('td', { style: 'color:var(--muted);', text: c.slug }),
+              el('td', { text: String(productCounts[c.name] || 0) + ' items' }),
               el('td', { text: String(c.sortOrder) }),
               el('td', { style: 'text-align:right;' }, [
-                el('button', {
-                  type: 'button',
-                  className: 'btn btn-danger',
-                  style: 'padding:6px 12px;font-size:12px;',
-                  text: 'Delete',
-                  onClick: async function () {
-                    try {
-                      var fb = await whenFBReady();
-                      await fb.deleteCategory(c.id);
-                      showToast('Category deleted');
-                      await fetchCatalog();
-                      await renderAdminView();
-                    } catch (err) {
-                      showToast(err.message || 'Delete failed');
+                el('div', { style: 'display:inline-flex;gap:6px;' }, [
+                  el('button', {
+                    type: 'button',
+                    className: 'btn btn-outline',
+                    style: 'padding:6px 12px;font-size:12px;',
+                    text: 'Edit',
+                    onClick: function () {
+                      editingCatId = c.id;
+                      nameIn.value = c.name;
+                      orderIn.value = String(c.sortOrder);
+                      submitCatBtn.textContent = 'Save Update';
+                      cancelEditBtn.classList.remove('hidden');
+                      nameIn.focus();
                     }
-                  }
-                })
+                  }),
+                  el('button', {
+                    type: 'button',
+                    className: 'btn btn-danger',
+                    style: 'padding:6px 12px;font-size:12px;',
+                    text: 'Delete',
+                    onClick: async function () {
+                      try {
+                        var fb = await whenFBReady();
+                        await fb.deleteCategory(c.id);
+                        showToast('Category deleted');
+                        await fetchCatalog();
+                        await renderAdminView();
+                      } catch (err) {
+                        showToast(err.message || 'Delete failed');
+                      }
+                    }
+                  })
+                ])
               ])
             ]));
           });
           container.appendChild(el('div', { className: 'panel admin-table-wrap' }, [
             el('table', { className: 'admin-table' }, [
-              el('thead', null, [el('tr', null, [el('th', { text: 'Name' }), el('th', { text: 'Slug' }), el('th', { text: 'Order' }), el('th', { text: '' })])]),
+              el('thead', null, [el('tr', null, [el('th', { text: 'Name' }), el('th', { text: 'Slug' }), el('th', { text: 'Products' }), el('th', { text: 'Order' }), el('th', { text: '' })])]),
               tbody
             ])
           ]));
         }
 
         function renderAdminCustomers(container) {
-          container.appendChild(el('h1', { style: 'margin:0 0 20px;font-size:28px;font-weight:500;', text: 'Customers' }));
+          container.appendChild(
+            el('div', { className: 'admin-topbar' }, [
+              el('h1', { style: 'margin:0;font-size:28px;font-weight:500;', text: 'Customers' }),
+              el('button', { className: 'btn btn-outline', type: 'button', text: 'Refresh', onClick: function () { renderAdminView(); } })
+            ])
+          );
           var list = adminDashboard.customers || [];
           if (!list.length) {
             container.appendChild(el('div', { className: 'panel', style: 'text-align:center;color:var(--muted);padding:48px;', text: 'No customers registered yet.' }));
             return;
           }
-          var tbody = el('tbody');
-          list.forEach(function (c) {
-            tbody.appendChild(el('tr', null, [
-              el('td', { style: 'font-weight:500;', text: c.name || 'Customer' }),
-              el('td', { text: c.email }),
-              el('td', { text: c.phone || '—' }),
-              el('td', { style: 'font-size:12px;color:var(--muted);', text: new Date(c.createdAt).toLocaleDateString('en-IN') })
-            ]));
+
+          var statsByUser = {};
+          (adminDashboard.orders || []).forEach(function (o) {
+            var key = o.userId || o.email;
+            if (!statsByUser[key]) statsByUser[key] = { count: 0, spent: 0 };
+            statsByUser[key].count += 1;
+            if (o.status !== 'Cancelled') statsByUser[key].spent += Number(o.total) || 0;
           });
-          container.appendChild(el('div', { className: 'panel admin-table-wrap' }, [
-            el('table', { className: 'admin-table' }, [
-              el('thead', null, [el('tr', null, [el('th', { text: 'Name' }), el('th', { text: 'Email' }), el('th', { text: 'Phone' }), el('th', { text: 'Joined' })])]),
-              tbody
+
+          var searchIn = el('input', {
+            className: 'input',
+            style: 'width:100%;max-width:340px;margin-bottom:14px;',
+            type: 'search',
+            placeholder: 'Search name, email, or phone...',
+            value: adminCustomerSearch,
+            onInput: function () {
+              adminCustomerSearch = searchIn.value;
+              renderRows();
+            }
+          });
+          var tbody = el('tbody');
+          function renderRows() {
+            tbody.innerHTML = '';
+            var q = adminCustomerSearch.trim().toLowerCase();
+            var filtered = list.filter(function (c) {
+              if (!q) return true;
+              return (c.name || '').toLowerCase().includes(q) || (c.email || '').toLowerCase().includes(q) || (c.phone || '').toLowerCase().includes(q);
+            });
+            if (!filtered.length) {
+              tbody.appendChild(el('tr', null, [el('td', { colspan: '6', style: 'text-align:center;color:var(--muted);padding:24px;', text: 'No matching customers.' })]));
+              return;
+            }
+            filtered.forEach(function (c) {
+              var st = statsByUser[c.uid] || statsByUser[c.email] || { count: 0, spent: 0 };
+              tbody.appendChild(el('tr', null, [
+                el('td', { style: 'font-weight:500;', text: c.name || 'Customer' }),
+                el('td', { text: c.email }),
+                el('td', { text: c.phone || '—' }),
+                el('td', { text: String(st.count) }),
+                el('td', { style: 'font-variant-numeric:tabular-nums;', text: formatINR(st.spent) }),
+                el('td', { style: 'font-size:12px;color:var(--muted);', text: new Date(c.createdAt).toLocaleDateString('en-IN') })
+              ]));
+            });
+          }
+          renderRows();
+
+          container.appendChild(el('div', { className: 'panel' }, [
+            searchIn,
+            el('div', { className: 'admin-table-wrap' }, [
+              el('table', { className: 'admin-table' }, [
+                el('thead', null, [el('tr', null, [el('th', { text: 'Name' }), el('th', { text: 'Email' }), el('th', { text: 'Phone' }), el('th', { text: 'Orders' }), el('th', { text: 'Spent' }), el('th', { text: 'Joined' })])]),
+                tbody
+              ])
             ])
           ]));
         }
 
         function renderAdminOrders(container) {
-          container.appendChild(el('h1', { style: 'margin:0 0 20px;font-size:28px;font-weight:500;', text: 'Customer Orders' }));
+          container.appendChild(
+            el('div', { className: 'admin-topbar' }, [
+              el('h1', { style: 'margin:0;font-size:28px;font-weight:500;', text: 'Orders' }),
+              el('button', { className: 'btn btn-outline', type: 'button', text: 'Refresh', onClick: function () { renderAdminView(); } })
+            ])
+          );
           if (!adminDashboard.orders.length) {
             container.appendChild(el('div', { className: 'panel', style: 'text-align:center;color:var(--muted);padding:48px;', text: 'No orders placed yet.' }));
             return;
           }
-          var tbody = el('tbody');
-          var statuses = ['Placed', 'Confirmed', 'Shipped', 'Delivered', 'Cancelled'];
-          adminDashboard.orders.forEach(function (o) {
-            var statusSel = el('select', {
-              className: 'mini-select',
-              onChange: async function () {
-                try {
-                  var fb = await whenFBReady();
-                  await fb.updateOrderStatus(o.id, statusSel.value);
-                  showToast('Order ' + o.id + ' set to ' + statusSel.value);
-                } catch (err) {
-                  showToast(err.message || 'Status update failed');
-                }
-              }
-            }, statuses.map(function (st) {
-              return el('option', { value: st, selected: st === o.status, text: st });
-            }));
 
-            tbody.appendChild(
-              el('tr', null, [
-                el('td', { style: 'font-weight:500;', text: o.id }),
-                el('td', null, [
-                  el('div', { text: o.customerName }),
-                  el('div', { style: 'font-size:11px;color:var(--muted);', text: o.email })
-                ]),
-                el('td', { text: (o.city || '') + (o.pincode ? ' (' + o.pincode + ')' : '') }),
-                el('td', { text: o.items.map(function (i) { return i.name + ' ×' + (i.qty || i.quantity || 1); }).join(', ') }),
-                el('td', { style: 'font-weight:500;font-variant-numeric:tabular-nums;', text: formatINR(o.total) }),
-                el('td', null, [statusSel]),
-                el('td', { style: 'font-size:12px;color:var(--muted);', text: new Date(o.createdAt).toLocaleString('en-IN') })
-              ])
-            );
+          var statuses = ['Placed', 'Confirmed', 'Shipped', 'Delivered', 'Cancelled'];
+          var chipRow = el('div', { className: 'admin-filter-chips', style: 'margin-bottom:14px;' });
+          var searchIn = el('input', {
+            className: 'input',
+            style: 'width:100%;max-width:320px;margin-bottom:14px;',
+            type: 'search',
+            placeholder: 'Search order ID, name, or phone...',
+            value: adminOrderSearch,
+            onInput: function () {
+              adminOrderSearch = searchIn.value;
+              renderList();
+            }
           });
-          container.appendChild(
-            el('div', { className: 'panel admin-table-wrap' }, [
-              el('table', { className: 'admin-table' }, [
-                el('thead', null, [
-                  el('tr', null, [
-                    el('th', { text: 'Order ID' }),
-                    el('th', { text: 'Customer' }),
-                    el('th', { text: 'Location' }),
-                    el('th', { text: 'Items' }),
-                    el('th', { text: 'Total (INR)' }),
-                    el('th', { text: 'Status' }),
-                    el('th', { text: 'Placed' })
+          var listHost = el('div', { style: 'display:flex;flex-direction:column;gap:12px;' });
+
+          function renderChips() {
+            chipRow.innerHTML = '';
+            ['All'].concat(statuses).forEach(function (st) {
+              chipRow.appendChild(el('button', {
+                type: 'button',
+                className: 'admin-chip-btn' + (adminOrderFilter === st ? ' active' : ''),
+                text: st,
+                onClick: function () {
+                  adminOrderFilter = st;
+                  renderChips();
+                  renderList();
+                }
+              }));
+            });
+          }
+
+          function renderList() {
+            listHost.innerHTML = '';
+            var q = adminOrderSearch.trim().toLowerCase();
+            var filtered = adminDashboard.orders.filter(function (o) {
+              if (adminOrderFilter !== 'All' && o.status !== adminOrderFilter) return false;
+              if (q && !(o.id || '').toLowerCase().includes(q) && !(o.customerName || '').toLowerCase().includes(q) && !(o.phone || '').toLowerCase().includes(q) && !(o.email || '').toLowerCase().includes(q)) return false;
+              return true;
+            });
+            if (!filtered.length) {
+              listHost.appendChild(el('div', { style: 'text-align:center;color:var(--muted);padding:24px;', text: 'No orders match this filter.' }));
+              return;
+            }
+            filtered.forEach(function (o) {
+              var statusSel = el('select', {
+                className: 'mini-select',
+                onChange: async function () {
+                  try {
+                    var fb = await whenFBReady();
+                    await fb.updateOrderStatus(o.id, statusSel.value);
+                    o.status = statusSel.value;
+                    showToast('Order ' + o.id + ' set to ' + statusSel.value);
+                  } catch (err) {
+                    showToast(err.message || 'Status update failed');
+                    statusSel.value = o.status;
+                  }
+                }
+              }, statuses.map(function (st) {
+                return el('option', { value: st, selected: st === o.status, text: st });
+              }));
+
+              listHost.appendChild(
+                el('div', { style: 'border:1px solid var(--border);border-radius:14px;padding:14px 16px;background:var(--white);' }, [
+                  el('div', { style: 'display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;' }, [
+                    el('div', null, [
+                      el('div', { style: 'font-weight:600;font-size:14px;', text: o.id }),
+                      el('div', { style: 'font-size:12.5px;color:var(--muted);margin-top:2px;', text: new Date(o.createdAt).toLocaleString('en-IN') + ' · ' + (o.paymentMethod || 'COD') })
+                    ]),
+                    el('div', { style: 'display:flex;align-items:center;gap:10px;' }, [
+                      el('strong', { style: 'font-size:15px;font-variant-numeric:tabular-nums;', text: formatINR(o.total) }),
+                      statusSel
+                    ])
+                  ]),
+                  el('div', { className: 'order-detail-box' }, [
+                    el('div', null, [el('strong', { text: 'Customer: ' }), o.customerName + (o.phone ? ' · ' + o.phone : '') + (o.email ? ' (' + o.email + ')' : '')]),
+                    el('div', { style: 'margin-top:4px;' }, [el('strong', { text: 'Address: ' }), (o.address || '') + (o.city ? ', ' + o.city : '') + (o.pincode ? ' - ' + o.pincode : '')]),
+                    el('div', { style: 'margin-top:4px;' }, [el('strong', { text: 'Items: ' }), o.items.map(function (i) { return i.name + (i.size ? ' (' + i.size + ')' : '') + (i.color ? ' · ' + i.color : '') + ' ×' + (i.qty || i.quantity || 1); }).join(' | ')])
                   ])
-                ]),
-                tbody
-              ])
-            ])
-          );
+                ])
+              );
+            });
+          }
+
+          renderChips();
+          renderList();
+          container.appendChild(el('div', { className: 'panel' }, [chipRow, searchIn, listHost]));
         }
 
         function openDeleteConfirm(product) {
@@ -4662,7 +5305,7 @@
           });
           var modal = el('div', { className: 'modal', style: 'max-width:420px;padding:28px;' }, [
             el('h2', { style: 'margin:0 0 8px;font-size:20px;font-weight:500;', text: 'Delete "' + product.name + '"?' }),
-            el('p', { style: 'font-size:13.5px;color:var(--muted);margin:0 0 22px;', text: 'This will remove the product from the collection and virtual try-on rail immediately.' }),
+            el('p', { style: 'font-size:13.5px;color:var(--muted);margin:0 0 22px;', text: 'This will remove the product from your store immediately.' }),
             el('div', { style: 'display:flex;gap:10px;justify-content:flex-end;' }, [
               el('button', { className: 'btn btn-outline', type: 'button', text: 'Cancel', onClick: function () { host.innerHTML = ''; } }),
               el('button', {
@@ -4673,6 +5316,9 @@
                   try {
                     var fb = await whenFBReady();
                     await fb.deleteProduct(product.id);
+                    if (product.originalImageUrl) fb.deleteMediaRef(product.originalImageUrl);
+                    if (product.packshotUrl && product.packshotUrl !== product.originalImageUrl) fb.deleteMediaRef(product.packshotUrl);
+                    if (product.wearPlateUrl) fb.deleteMediaRef(product.wearPlateUrl);
                     host.innerHTML = '';
                     showToast('Deleted ' + product.name);
                     await fetchCatalog();
@@ -4688,19 +5334,20 @@
           host.appendChild(overlay);
         }
 
-        function openProductEditor(existing) {
+        function openProductEditor(existing, forceCreate) {
           var host = document.getElementById('adminModalHost');
           host.innerHTML = '';
 
-          var isEdit = Boolean(existing);
+          var liveCats = getLiveAdminCategories();
+          var isEdit = Boolean(existing && existing.id && !forceCreate);
           var state = {
             name: existing ? existing.name : '',
             sku: existing ? existing.sku : '',
             description: existing ? existing.description : '',
             price: existing ? String(existing.price) : '',
             originalPrice: existing ? String(existing.originalPrice) : '',
-            category: existing ? existing.category : 'Puffer Jackets',
-            colors: existing && existing.colors ? existing.colors.slice() : [{ name: 'Lavender', hex: '#C8B5EA' }],
+            category: existing ? existing.category : liveCats[0],
+            colors: existing && existing.colors ? existing.colors.slice() : [{ name: 'Obsidian', hex: '#26232C' }],
             sizes: existing && existing.sizes ? existing.sizes.slice() : ['S', 'M', 'L', 'XL'],
             stock: existing ? String(existing.stock) : '12',
             status: existing ? existing.status : 'Active',
@@ -4710,29 +5357,28 @@
             packshotUrl: existing ? existing.packshotUrl : '',
             packshotCrop: existing ? existing.packshotCrop : null,
             wearPlateUrl: existing ? existing.wearPlateUrl : '',
-            bgRemovalStatus: existing ? existing.bgRemovalStatus : 'pending',
-            tryOnStatus: existing ? existing.tryOnStatus : 'pending',
-            pipelineStage: existing && existing.packshotUrl ? 'Ready to publish' : 'Idle',
-            pipelineError: ''
+            bgRemovalStatus: existing ? existing.bgRemovalStatus : 'Not Set',
+            tryOnStatus: existing ? existing.tryOnStatus : 'Not Set'
           };
+          if (state.category && !liveCats.includes(state.category)) {
+            liveCats = liveCats.concat([state.category]);
+          }
 
           var overlay = el('div', {
             className: 'overlay',
             onClick: function (e) { if (e.target === overlay) host.innerHTML = ''; }
           });
 
-          var formErr = el('div', { className: 'alert-box alert-error hidden', style: 'margin-bottom:14px;' });
-          var pipelineWrap = el('div');
-          var previewWrap = el('div');
+          var formErr = el('div', { className: 'alert-box alert-error hidden', style: 'margin-bottom:8px;' });
           var discountReadout = el('span', { className: 'badge badge-accent', text: '0% OFF' });
 
           var nameIn = el('input', { className: 'input', type: 'text', value: state.name, placeholder: 'e.g. Solstice Down Jacket', required: true });
-          var skuIn = el('input', { className: 'input', type: 'text', value: state.sku, placeholder: 'VST-SD-005' });
-          var descIn = el('textarea', { className: 'textarea', placeholder: 'Detailed silhouette, material, and finish...' });
+          var skuIn = el('input', { className: 'input', type: 'text', value: state.sku, placeholder: 'ST-SD-005' });
+          var descIn = el('textarea', { className: 'textarea', placeholder: 'Fabric, fit, warmth rating, and styling notes...' });
           descIn.value = state.description;
           var priceIn = el('input', { className: 'input', type: 'number', min: '0', value: state.price, placeholder: '18999', required: true });
           var origPriceIn = el('input', { className: 'input', type: 'number', min: '0', value: state.originalPrice, placeholder: '22999' });
-          var catSel = el('select', { className: 'select' }, ADMIN_CATEGORIES.map(function (c) {
+          var catSel = el('select', { className: 'select' }, liveCats.map(function (c) {
             return el('option', { value: c, selected: c === state.category, text: c });
           }));
           var stockIn = el('input', { className: 'input', type: 'number', min: '0', value: state.stock });
@@ -4801,204 +5447,188 @@
           }
           renderSizeEditor();
 
-          // Upload & AI Pipeline UI
-          var PIPELINE_STAGES = [
-            'Uploading',
-            'Removing background',
-            'Processing image',
-            'Generating preview',
-            'Ready to publish'
-          ];
-
-          function renderPipeline() {
-            pipelineWrap.innerHTML = '';
-            var row = el('div', { className: 'pipeline-steps' });
-            var activeIdx = PIPELINE_STAGES.indexOf(state.pipelineStage);
-            PIPELINE_STAGES.forEach(function (st, idx) {
-              var cls = 'pipeline-step';
-              if (state.pipelineStage === 'Processing failed' && idx === 1) cls += ' failed';
-              else if (state.pipelineStage === 'Ready to publish') cls += ' done';
-              else if (idx < activeIdx) cls += ' done';
-              else if (idx === activeIdx) cls += ' active';
-              row.appendChild(el('span', { className: cls, text: st }));
-            });
-            if (state.pipelineStage === 'Processing failed') {
-              row.appendChild(el('span', { className: 'pipeline-step failed', text: 'Processing failed' }));
-            }
-            pipelineWrap.appendChild(row);
-            if (state.pipelineError) {
-              pipelineWrap.appendChild(el('div', { className: 'alert-box alert-warn', text: state.pipelineError }));
-            }
-          }
-
-          function renderPreviews() {
-            previewWrap.innerHTML = '';
-            previewWrap.appendChild(
-              el('div', { className: 'asset-preview-grid' }, [
-                el('div', { className: 'asset-box' }, [
-                  el('span', { style: 'font-size:11px;color:var(--muted);', text: 'Original Backup' }),
-                  state.originalImageUrl
-                    ? el('img', { src: safeUrl(state.originalImageUrl), alt: 'Original' })
-                    : el('span', { style: 'font-size:11px;color:var(--muted);margin:auto;', text: 'No image' }),
-                  el('span', { className: 'badge ' + (state.originalImageUrl ? 'badge-success' : 'badge-warn'), text: state.originalImageUrl ? 'Saved' : 'Required' })
-                ]),
-                el('div', { className: 'asset-box' }, [
-                  el('span', { style: 'font-size:11px;color:var(--muted);', text: 'Transparent Cutout' }),
-                  state.packshotUrl
-                    ? el('img', { src: safeUrl(state.packshotUrl), alt: 'Cutout' })
-                    : el('span', { style: 'font-size:11px;color:var(--muted);margin:auto;', text: 'Not processed' }),
-                  el('span', { className: 'badge ' + (state.bgRemovalStatus === 'ready' ? 'badge-success' : state.bgRemovalStatus === 'failed' ? 'badge-danger' : 'badge-warn'), text: state.bgRemovalStatus })
-                ]),
-                el('div', { className: 'asset-box' }, [
-                  el('span', { style: 'font-size:11px;color:var(--muted);', text: 'AI Model Try-On' }),
-                  state.wearPlateUrl
-                    ? el('img', { src: safeUrl(state.wearPlateUrl), alt: 'Model Try-On' })
-                    : el('span', { style: 'font-size:11px;color:var(--muted);margin:auto;', text: 'Pending AI' }),
-                  el('span', { className: 'badge ' + (state.tryOnStatus === 'ready' ? 'badge-success' : state.tryOnStatus === 'failed' ? 'badge-danger' : 'badge-warn'), text: state.tryOnStatus })
-                ])
-              ])
-            );
-          }
-
-          async function runUploadFile(file, slot) {
-            if (!file) return;
-            state.pipelineError = '';
-            state.pipelineStage = 'Uploading';
-            renderPipeline();
-            try {
-              var fb = await whenFBReady();
-              var prodId = (existing && existing.id) || (nameIn.value || 'product');
-              var url = await fb.uploadProductImage(prodId, file);
-              if (slot === 'original') {
-                state.originalImageUrl = url;
-                state.packshotCrop = null;
-                if (!state.packshotUrl) state.packshotUrl = url;
-                state.bgRemovalStatus = 'Ready';
-                state.pipelineStage = 'Ready to publish';
-              } else if (slot === 'packshot') {
-                state.packshotUrl = url;
-                state.packshotCrop = null;
-                state.bgRemovalStatus = 'Ready';
-                state.pipelineStage = 'Ready to publish';
-              } else if (slot === 'wearPlate') {
-                state.wearPlateUrl = url;
-                state.tryOnStatus = 'Ready';
-                state.pipelineStage = 'Ready to publish';
-              }
-              renderPipeline();
-              renderPreviews();
-              showToast('Image uploaded to cloud storage');
-            } catch (err) {
-              state.pipelineStage = 'Processing failed';
-              state.pipelineError = err.message || 'Image upload failed. Enable Storage and publish storage.rules.';
-              renderPipeline();
-            }
-          }
-
-          async function runBgRemoval() {
-            if (!state.originalImageUrl || !state.originalImageUrl.startsWith('/api/media/')) {
-              state.pipelineError = 'Upload a garment image file first to run background removal.';
-              renderPipeline();
-              return;
-            }
-            state.pipelineError = '';
-            state.pipelineStage = 'Removing background';
-            renderPipeline();
-            try {
-              var res = await adminFetch('/api/admin/products/remove-bg', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ imageUrl: state.originalImageUrl })
-              });
-              var data = await res.json();
-              if (!res.ok) {
-                state.bgRemovalStatus = 'failed';
-                state.pipelineStage = 'Processing failed';
-                state.pipelineError = data.error || 'Background removal failed.';
-                renderPipeline();
-                renderPreviews();
-                return;
-              }
-              state.pipelineStage = 'Processing image';
-              state.packshotUrl = data.packshotUrl;
-              state.packshotCrop = null;
-              state.bgRemovalStatus = 'ready';
-              renderPipeline();
-              window.setTimeout(function () {
-                state.pipelineStage = 'Ready to publish';
-                renderPipeline();
-                renderPreviews();
-              }, 250);
-            } catch (err) {
-              state.bgRemovalStatus = 'failed';
-              state.pipelineStage = 'Processing failed';
-              state.pipelineError = err.message;
-              renderPipeline();
-              renderPreviews();
-            }
-          }
-
-          async function runVirtualTryOn() {
-            var sourceUrl = (state.packshotUrl && state.packshotUrl.startsWith('/api/media/'))
-              ? state.packshotUrl
-              : state.originalImageUrl;
-            if (!sourceUrl || !sourceUrl.startsWith('/api/media/')) {
-              state.pipelineError = 'Upload a garment image first to generate a model try-on plate.';
-              renderPipeline();
-              return;
-            }
-            state.pipelineError = '';
-            state.pipelineStage = 'Processing image';
-            renderPipeline();
-            try {
-              var res = await adminFetch('/api/admin/products/generate-tryon', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ garmentUrl: sourceUrl })
-              });
-              var data = await res.json();
-              if (!res.ok) {
-                state.tryOnStatus = 'failed';
-                state.pipelineStage = 'Processing failed';
-                state.pipelineError = data.error || 'Virtual try-on failed.';
-                renderPipeline();
-                renderPreviews();
-                return;
-              }
-              state.wearPlateUrl = data.wearPlateUrl;
-              state.tryOnStatus = 'ready';
-              state.pipelineStage = 'Ready to publish';
-              renderPipeline();
-              renderPreviews();
-              showToast('AI try-on plate generated!');
-            } catch (err) {
-              state.tryOnStatus = 'failed';
-              state.pipelineStage = 'Processing failed';
-              state.pipelineError = err.message;
-              renderPipeline();
-              renderPreviews();
-            }
-          }
-
-          renderPipeline();
-          renderPreviews();
-
-          var origFileIn = el('input', { type: 'file', accept: 'image/png,image/jpeg,image/webp', className: 'input', onChange: function () { runUploadFile(origFileIn.files[0], 'original'); } });
-          var cutoutFileIn = el('input', { type: 'file', accept: 'image/png,image/webp', className: 'input', onChange: function () { runUploadFile(cutoutFileIn.files[0], 'packshot'); } });
-          var plateFileIn = el('input', { type: 'file', accept: 'image/png,image/jpeg,image/webp', className: 'input', onChange: function () { runUploadFile(plateFileIn.files[0], 'wearPlate'); } });
-
+          // Active uploads counter so Save button waits safely
+          var activeUploads = 0;
           var saveBtn = el('button', {
             className: 'btn btn-primary',
             type: 'submit',
             text: isEdit ? 'Save Changes' : 'Publish Product'
           });
+          function syncSaveButton() {
+            saveBtn.disabled = activeUploads > 0;
+            saveBtn.textContent = activeUploads > 0
+              ? 'Uploading image…'
+              : (isEdit ? 'Save Changes' : 'Publish Product');
+          }
+
+          // Gallery Upload Slot Builder (supports phone gallery / desktop picker, drag & drop, URL paste, replace & remove)
+          function createGallerySlot(opts) {
+            var previewBox = el('div', { className: 'gallery-slot-preview' });
+            var statusEl = el('div', { className: 'upload-status-text' });
+            var fileIn = el('input', {
+              type: 'file',
+              accept: 'image/*',
+              style: 'display:none;'
+            });
+            var urlIn = el('input', {
+              className: 'input',
+              type: 'url',
+              placeholder: 'Or paste image URL (https://...)',
+              style: 'font-size:12px;padding:7px 10px;width:100%;'
+            });
+            var localPreviewUrl = '';
+
+            function refreshPreview() {
+              previewBox.innerHTML = '';
+              var val = localPreviewUrl || opts.get();
+              if (!val) {
+                previewBox.appendChild(el('span', { style: 'font-size:12px;color:var(--muted);text-align:center;padding:8px;', text: opts.emptyText || 'No photo chosen' }));
+                return;
+              }
+              var img = el('img', { alt: opts.label });
+              applyImgSrcResolved(img, val);
+              previewBox.appendChild(img);
+            }
+
+            async function handleFile(file) {
+              if (!file) return;
+              if (!file.type || !file.type.startsWith('image/')) {
+                statusEl.className = 'upload-status-text err';
+                statusEl.textContent = 'Please select an image file from your gallery.';
+                return;
+              }
+              activeUploads += 1;
+              syncSaveButton();
+              statusEl.className = 'upload-status-text';
+              statusEl.textContent = 'Compressing & uploading from gallery…';
+              try {
+                localPreviewUrl = URL.createObjectURL(file);
+                refreshPreview();
+                var fb = await whenFBReady();
+                var prodId = (isEdit && existing.id) || nameIn.value || 'product';
+                var result = await fb.uploadProductImage(prodId, file);
+                localPreviewUrl = result.previewUrl || localPreviewUrl;
+                opts.set(result.url);
+                statusEl.className = 'upload-status-text ok';
+                statusEl.textContent = result.provider === 'storage' ? 'Uploaded to Storage' : 'Saved from gallery';
+                refreshPreview();
+                showToast('Photo uploaded');
+              } catch (err) {
+                localPreviewUrl = '';
+                statusEl.className = 'upload-status-text err';
+                statusEl.textContent = (err && err.message) ? String(err.message) : 'Upload failed';
+                refreshPreview();
+              } finally {
+                activeUploads = Math.max(0, activeUploads - 1);
+                syncSaveButton();
+                fileIn.value = '';
+              }
+            }
+
+            fileIn.addEventListener('change', function () {
+              if (fileIn.files && fileIn.files[0]) handleFile(fileIn.files[0]);
+            });
+
+            var zone = el('div', {
+              className: 'gallery-upload-zone',
+              onClick: function () { fileIn.click(); },
+              onDragover: function (e) { e.preventDefault(); zone.classList.add('drag-over'); },
+              onDragleave: function () { zone.classList.remove('drag-over'); },
+              onDrop: function (e) {
+                e.preventDefault();
+                zone.classList.remove('drag-over');
+                var dropped = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+                if (dropped) handleFile(dropped);
+              }
+            }, [
+              el('div', { style: 'font-size:11.5px;font-weight:600;color:var(--ink);', text: '+ Upload from Gallery' })
+            ]);
+
+            var applyUrlBtn = el('button', {
+              type: 'button',
+              className: 'btn btn-outline',
+              style: 'padding:4px 8px;font-size:11px;',
+              text: 'OK',
+              onClick: function () {
+                var u = urlIn.value.trim();
+                if (!u) return;
+                if (!safeUrl(u)) {
+                  statusEl.className = 'upload-status-text err';
+                  statusEl.textContent = 'Enter a valid https:// URL.';
+                  return;
+                }
+                localPreviewUrl = '';
+                opts.set(u);
+                statusEl.className = 'upload-status-text ok';
+                statusEl.textContent = 'URL saved';
+                urlIn.value = '';
+                refreshPreview();
+              }
+            });
+
+            var removeBtn = el('button', {
+              type: 'button',
+              className: 'btn btn-danger',
+              style: 'padding:4px 7px;font-size:10.5px;',
+              text: 'Remove',
+              onClick: function () {
+                localPreviewUrl = '';
+                opts.set('');
+                statusEl.className = 'upload-status-text';
+                statusEl.textContent = '';
+                refreshPreview();
+              }
+            });
+
+            refreshPreview();
+
+            return el('div', { className: 'gallery-slot-card' }, [
+              el('div', { style: 'display:flex;justify-content:space-between;align-items:center;gap:4px;' }, [
+                el('div', { style: 'font-size:11px;font-weight:600;', text: opts.label }),
+                removeBtn
+              ]),
+              previewBox,
+              zone,
+              fileIn,
+              statusEl,
+              el('div', { style: 'display:flex;gap:4px;' }, [urlIn, applyUrlBtn])
+            ]);
+          }
+
+          var mainPhotoSlot = createGallerySlot({
+            label: 'Main Product Photo (Required)',
+            emptyText: 'Upload a jacket photo from your gallery',
+            get: function () { return state.originalImageUrl || state.packshotUrl; },
+            set: function (val) {
+              state.originalImageUrl = val;
+              state.packshotUrl = val;
+              state.packshotCrop = null;
+              state.bgRemovalStatus = val ? 'Ready' : 'Not Set';
+            }
+          });
+
+          var tryOnSlot = createGallerySlot({
+            label: 'Model Try-On Photo (Optional)',
+            emptyText: 'Optional full-body model try-on image',
+            get: function () { return state.wearPlateUrl; },
+            set: function (val) {
+              state.wearPlateUrl = val;
+              state.tryOnStatus = val ? 'Ready' : 'Not Set';
+            }
+          });
 
           var form = el('form', {
-            style: 'padding:28px;display:flex;flex-direction:column;gap:16px;',
+            style: 'padding:16px;display:flex;flex-direction:column;gap:10px;',
             onSubmit: async function (e) {
               e.preventDefault();
               formErr.classList.add('hidden');
+              if (activeUploads > 0) {
+                formErr.textContent = 'Please wait for image upload to finish.';
+                formErr.classList.remove('hidden');
+                return;
+              }
               saveBtn.disabled = true;
+              saveBtn.textContent = 'Saving…';
               try {
                 var payload = {
                   name: nameIn.value,
@@ -5030,42 +5660,40 @@
               } catch (err) {
                 formErr.textContent = err.message || 'Could not save product.';
                 formErr.classList.remove('hidden');
-                saveBtn.disabled = false;
+                syncSaveButton();
               }
             }
           }, [
-            el('div', { style: 'padding-right:36px;' }, [
-              el('h2', { style: 'margin:0;font-size:22px;font-weight:500;', text: isEdit ? 'Edit Product' : 'Add New Product' }),
-              el('p', { style: 'margin:4px 0 0;font-size:13px;color:var(--muted);', text: 'Changes immediately sync to the live collection and virtual try-on rail.' })
+            el('div', { style: 'padding-right:32px;' }, [
+              el('h2', { style: 'margin:0;font-size:17px;font-weight:600;', text: isEdit ? 'Edit Product' : 'Add Product' })
             ]),
             formErr,
+            el('div', { className: 'form-grid' }, [mainPhotoSlot, tryOnSlot]),
             el('div', { className: 'form-grid' }, [
-              el('div', { className: 'form-field' }, [el('label', { text: 'Product Name' }), nameIn]),
-              el('div', { className: 'form-field' }, [el('label', { text: 'Product ID / SKU' }), skuIn]),
-              el('div', { className: 'form-field full' }, [el('label', { text: 'Description' }), descIn]),
-              el('div', { className: 'form-field' }, [el('label', { text: 'Selling Price (₹ INR)' }), priceIn]),
-              el('div', { className: 'form-field' }, [
-                el('label', null, ['Original Price (₹ INR) ', discountReadout]),
-                origPriceIn
-              ]),
+              el('div', { className: 'form-field' }, [el('label', { text: 'Name' }), nameIn]),
+              el('div', { className: 'form-field' }, [el('label', { text: 'SKU' }), skuIn]),
+              el('div', { className: 'form-field' }, [el('label', { text: 'Price (₹)' }), priceIn]),
+              el('div', { className: 'form-field' }, [el('label', null, ['MRP (₹) ', discountReadout]), origPriceIn]),
               el('div', { className: 'form-field' }, [el('label', { text: 'Category' }), catSel]),
-              el('div', { className: 'form-field' }, [el('label', { text: 'Stock Quantity' }), stockIn]),
+              el('div', { className: 'form-field' }, [el('label', { text: 'Stock' }), stockIn]),
               el('div', { className: 'form-field' }, [el('label', { text: 'Status' }), statusSel]),
-              el('div', { className: 'form-field', style: 'justify-content:center;gap:10px;padding-top:16px;' }, [
-                el('label', { style: 'display:flex;align-items:center;gap:8px;cursor:pointer;' }, [featuredChk, 'Featured on Homepage']),
-                el('label', { style: 'display:flex;align-items:center;gap:8px;cursor:pointer;' }, [newArrivalChk, 'New Arrival'])
-              ])
+              el('div', { className: 'form-field', style: 'justify-content:center;gap:4px;padding-top:12px;' }, [
+                el('label', { style: 'display:flex;align-items:center;gap:6px;cursor:pointer;font-size:11px;' }, [featuredChk, 'Featured']),
+                el('label', { style: 'display:flex;align-items:center;gap:6px;cursor:pointer;font-size:11px;' }, [newArrivalChk, 'New Arrival'])
+              ]),
+              el('div', { className: 'form-field full' }, [el('label', { text: 'Description' }), descIn])
             ]),
             el('div', { className: 'form-field' }, [
-              el('label', { text: 'Available Colours' }),
+              el('label', { text: 'Colours' }),
               colorChipsEl,
-              el('div', { style: 'display:flex;gap:8px;' }, [
+              el('div', { style: 'display:flex;gap:6px;' }, [
                 newColorName,
                 newColorHex,
                 el('button', {
                   type: 'button',
                   className: 'btn btn-outline',
-                  text: 'Add Colour',
+                  style: 'padding:4px 9px;font-size:11px;',
+                  text: '+ Colour',
                   onClick: function () {
                     var cname = newColorName.value.trim();
                     if (!cname) return;
@@ -5076,31 +5704,14 @@
                 })
               ])
             ]),
-            el('div', { className: 'form-field' }, [el('label', { text: 'Available Sizes' }), sizeWrap]),
-            el('div', { className: 'panel', style: 'margin:4px 0 0;background:#FAF7FF;' }, [
-              el('h3', { className: 'panel-title', style: 'font-size:14.5px;', text: 'Garment Image Upload & AI Processing' }),
-              el('div', { className: 'form-field' }, [
-                el('label', { text: '1. Upload Original Jacket Image (PNG / JPEG / WebP — triggers background removal)' }),
-                origFileIn
-              ]),
-              el('div', { style: 'display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;' }, [
-                el('button', { className: 'btn btn-outline', type: 'button', text: 'Retry Background Removal', onClick: runBgRemoval }),
-                el('button', { className: 'btn btn-outline', type: 'button', text: 'Generate AI Virtual Try-On', onClick: runVirtualTryOn })
-              ]),
-              pipelineWrap,
-              previewWrap,
-              el('div', { className: 'form-grid', style: 'margin-top:14px;' }, [
-                el('div', { className: 'form-field' }, [el('label', { text: 'Optional: Upload Pre-Cut Transparent PNG' }), cutoutFileIn]),
-                el('div', { className: 'form-field' }, [el('label', { text: 'Optional: Upload Ready Model Try-On Plate' }), plateFileIn])
-              ])
-            ]),
-            el('div', { style: 'display:flex;justify-content:flex-end;gap:10px;padding-top:8px;' }, [
-              el('button', { className: 'btn btn-outline', type: 'button', text: 'Cancel', onClick: function () { host.innerHTML = ''; } }),
+            el('div', { className: 'form-field' }, [el('label', { text: 'Sizes' }), sizeWrap]),
+            el('div', { style: 'display:flex;justify-content:flex-end;gap:8px;padding-top:4px;' }, [
+              el('button', { className: 'btn btn-outline', style: 'padding:7px 12px;font-size:12px;', type: 'button', text: 'Cancel', onClick: function () { host.innerHTML = ''; } }),
               saveBtn
             ])
           ]);
 
-          var modal = el('div', { className: 'modal', style: 'max-width:780px;' }, [
+          var modal = el('div', { className: 'modal', style: 'max-width:540px;' }, [
             el('button', { className: 'modal-close', type: 'button', text: '×', onClick: function () { host.innerHTML = ''; } }),
             form
           ]);
