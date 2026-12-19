@@ -1,0 +1,38 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Default deny everything not explicitly allowed below
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'najbeenmansuri6@gmail.com'
+        || firestore.exists(/databases/ai-studio-vestra-b696aa25-c9a7-4db7-b3ae-04b6052b970b/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // Product images uploaded by Style Tower administrators
+    match /products/{productId}/{fileName} {
+      allow read: if true;
+      allow create, update: if isAdmin()
+        && productId.matches('^[a-zA-Z0-9_\\-]{1,128}$')
+        && fileName.matches('^[a-zA-Z0-9._\\-]{1,160}$')
+        && request.resource != null
+        && request.resource.size > 0
+        && request.resource.size <= 10 * 1024 * 1024
+        && request.resource.contentType.matches('image/(png|jpeg|webp)');
+      allow delete: if isAdmin();
+    }
+  }
+}

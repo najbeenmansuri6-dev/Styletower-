@@ -2139,9 +2139,19 @@
     <!-- Loading Reveal Overlay -->
     <div class="loader-grid" id="loaderGrid" aria-hidden="true"></div>
 
+    <script type="module" src="/src/firebase/client.ts"></script>
     <script>
       (function () {
         'use strict';
+
+        function whenFBReady() {
+          if (window.StyleTowerFB) return Promise.resolve(window.StyleTowerFB);
+          return new Promise(function (resolve) {
+            window.addEventListener('styletower-fb-ready', function () {
+              resolve(window.StyleTowerFB);
+            }, { once: true });
+          });
+        }
 
         var INR_FMT = new Intl.NumberFormat('en-IN', {
           style: 'currency',
@@ -2199,6 +2209,9 @@
           if (typeof url !== 'string') return '';
           var trimmed = url.trim();
           if (/["'()\\]/.test(trimmed)) return '';
+          if (trimmed.startsWith('/plates/')) {
+            return /^\/plates\/[a-z0-9-]+\.webp$/i.test(trimmed) ? trimmed : '';
+          }
           if (trimmed.startsWith('/api/plates/')) {
             return /^\/api\/plates\/[a-z0-9-]+\.webp$/i.test(trimmed) ? trimmed : '';
           }
@@ -2261,17 +2274,20 @@
         var lastWheelTime = 0;
         var lastWheelStep = 0;
 
-        // Admin Auth State (kept in memory only)
+        // Firebase Auth State (kept in memory only)
+        var fbUser = null;
+        var fbIsAdmin = false;
         var adminToken = '';
         var adminEmail = '';
-        var adminConfigured = false;
+        var adminConfigured = true;
         var adminTab = 'overview';
         var adminDashboard = null;
         var adminSearch = '';
         var adminFilterCategory = 'All';
         var adminFilterStatus = 'All';
+        var cartSyncTimer = null;
 
-        // Cart State (persistent in localStorage)
+        // Cart State (persistent in localStorage + Firestore cart/{uid} when signed in)
         var cart = loadCart();
 
         function loadCart() {
@@ -2284,11 +2300,17 @@
           }
         }
 
-        function saveCart() {
+        function saveCart(skipRemote) {
           try {
             localStorage.setItem(CART_KEY, JSON.stringify(cart));
           } catch (e) {}
           updateBagBadge();
+          if (!skipRemote && fbUser && window.StyleTowerFB) {
+            if (cartSyncTimer) window.clearTimeout(cartSyncTimer);
+            cartSyncTimer = window.setTimeout(function () {
+              window.StyleTowerFB.saveCart(cart);
+            }, 400);
+          }
         }
 
         function getCartCount() {
@@ -2417,19 +2439,35 @@
           return img;
         }
 
-        // Fetch catalogue from real backend database
+        // Fetch live catalogue from Firestore (non-destructive fallback display if empty)
         async function fetchCatalog(selectProductId) {
           try {
-            var res = await fetch('/api/products');
-            if (!res.ok) throw new Error('Failed to load catalogue');
-            var data = await res.json();
+            var fb = await whenFBReady();
+            var data = await fb.fetchProducts();
+            var catDocs = [];
+            try {
+              catDocs = await fb.fetchCategories();
+            } catch (catErr) {
+              catDocs = [];
+            }
+
+            if (catDocs && catDocs.length > 0) {
+              var activeCatNames = catDocs.filter(function (c) { return c.active !== false; }).map(function (c) { return c.name; });
+              if (activeCatNames.length) {
+                CATEGORIES = ['All Products'].concat(activeCatNames).concat(['New Arrivals']);
+                ADMIN_CATEGORIES = activeCatNames.slice();
+              }
+            }
+
             baseModelUrl = safeUrl(data.baseModelUrl);
             baseModelUrlMobile = safeUrl(data.baseModelUrlMobile || data.baseModelUrl);
             sheetUrlDesktop = safeUrl(data.sheetUrl);
             sheetUrlMobile = safeUrl(data.sheetUrlMobile || data.sheetUrl);
-            catalog = Array.isArray(data.products) ? data.products : [];
+            // If Firestore is brand new with zero docs yet, display starter catalogue read-only (never auto-writes!)
+            catalog = Array.isArray(data.products) && data.products.length > 0
+              ? data.products
+              : fb.starterProducts.slice();
 
-            // Active products appear in hero virtual try-on rail
             heroProducts = catalog.filter(function (p) { return p.status === 'Active'; });
             if (heroProducts.length === 0) heroProducts = catalog.slice();
 
@@ -2445,7 +2483,19 @@
             renderHeroStatic(current);
             renderCollection();
           } catch (err) {
-            showToast('Could not load products from server.');
+            if (window.StyleTowerFB) {
+              baseModelUrl = safeUrl(window.StyleTowerFB.assets.baseModelUrl);
+              baseModelUrlMobile = safeUrl(window.StyleTowerFB.assets.baseModelUrlMobile);
+              sheetUrlDesktop = safeUrl(window.StyleTowerFB.assets.sheetUrl);
+              sheetUrlMobile = safeUrl(window.StyleTowerFB.assets.sheetUrlMobile);
+              catalog = window.StyleTowerFB.starterProducts.slice();
+              heroProducts = catalog.slice();
+              rebuildHeroPlates();
+              computeLayout();
+              renderHeroStatic(current);
+              renderCollection();
+            }
+            showToast('Showing preview catalogue — connect Firestore rules to sync live data.');
           }
         }
 
@@ -3075,11 +3125,29 @@
           var bodyContent = [];
           var footerContent = [];
 
-          if (showCheckout && validItems.length > 0) {
+          if (showCheckout && validItems.length > 0 && !fbUser) {
+            bodyContent.push(
+              el('div', { style: 'text-align:center;padding:48px 16px;display:flex;flex-direction:column;gap:14px;align-items:center;' }, [
+                el('div', { style: 'font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);font-weight:600;', text: 'STYLE TOWER CHECKOUT' }),
+                el('p', { style: 'font-size:16px;color:var(--ink);margin:0;', text: 'Sign in to complete your order' }),
+                el('p', { style: 'font-size:13px;color:var(--muted);margin:0;line-height:1.5;max-width:300px;', text: 'Sign in with your email ID or Google account so your order and shopping bag stay synced safely.' }),
+                el('button', {
+                  className: 'btn btn-primary',
+                  type: 'button',
+                  style: 'padding:12px 24px;',
+                  text: 'Sign In / Create Account',
+                  onClick: function () {
+                    host.innerHTML = '';
+                    navigate('/login');
+                  }
+                })
+              ])
+            );
+          } else if (showCheckout && validItems.length > 0) {
             var formErr = el('div', { className: 'alert-box alert-error hidden' });
-            var nameIn = el('input', { className: 'input', type: 'text', placeholder: 'Full name', required: true });
-            var emailIn = el('input', { className: 'input', type: 'email', placeholder: 'you@example.com', required: true });
-            var phoneIn = el('input', { className: 'input', type: 'tel', placeholder: '+91 98765 43210' });
+            var nameIn = el('input', { className: 'input', type: 'text', placeholder: 'Full name', value: (fbUser && fbUser.displayName) || '', required: true });
+            var emailIn = el('input', { className: 'input', type: 'email', placeholder: 'you@example.com', value: (fbUser && fbUser.email) || '', required: true });
+            var phoneIn = el('input', { className: 'input', type: 'tel', placeholder: '+91 98765 43210', required: true });
             var addrIn = el('textarea', { className: 'textarea', placeholder: 'Street address, apartment, landmark', required: true });
             var cityIn = el('input', { className: 'input', type: 'text', placeholder: 'Mumbai', required: true });
             var stateIn = el('input', { className: 'input', type: 'text', placeholder: 'Maharashtra', required: true });
@@ -3099,36 +3167,32 @@
                 submitBtn.disabled = true;
                 submitBtn.textContent = 'Placing order...';
                 try {
-                  var res = await fetch('/api/orders', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                      customerName: nameIn.value,
-                      email: emailIn.value,
-                      phone: phoneIn.value,
-                      address: addrIn.value,
-                      city: cityIn.value,
-                      state: stateIn.value,
-                      pinCode: pinIn.value,
-                      items: validItems.map(function (v) {
-                        return {
-                          productId: v.product.id,
-                          color: v.item.color,
-                          size: v.item.size,
-                          quantity: v.item.quantity
-                        };
-                      })
+                  var fb = await whenFBReady();
+                  var order = await fb.placeOrder({
+                    customerName: nameIn.value,
+                    email: emailIn.value,
+                    phone: phoneIn.value,
+                    address: addrIn.value + (stateIn.value ? ', ' + stateIn.value : ''),
+                    city: cityIn.value,
+                    pincode: pinIn.value,
+                    paymentMethod: 'Cash on Delivery',
+                    items: validItems.map(function (v) {
+                      return {
+                        id: v.product.id,
+                        name: v.product.name,
+                        color: v.item.color,
+                        size: v.item.size,
+                        qty: v.item.quantity,
+                        price: v.product.price
+                      };
                     })
                   });
-                  var data = await res.json();
-                  if (!res.ok) throw new Error(data.error || 'Could not place order.');
                   cart = [];
                   saveCart();
-                  await fetchCatalog();
                   host.innerHTML = '';
-                  renderOrderSuccess(data.order);
+                  renderOrderSuccess(order);
                 } catch (err) {
-                  formErr.textContent = err.message;
+                  formErr.textContent = err.message || 'Could not place order.';
                   formErr.classList.remove('hidden');
                   submitBtn.disabled = false;
                   submitBtn.textContent = 'Place Order · ' + formatINR(subtotal);
@@ -3635,40 +3699,36 @@
         }
 
         async function loadAdminDashboardData() {
-          var res = await adminFetch('/api/admin/dashboard');
-          var data = await res.json();
-          if (!res.ok) throw new Error(data.error || 'Failed to load dashboard');
+          var fb = await whenFBReady();
+          var data = await fb.fetchAdminDashboard();
           adminDashboard = data;
           return data;
         }
 
         async function renderAdminView() {
           adminView.innerHTML = '';
-          var status;
-          try {
-            status = await loadAdminStatus();
-          } catch (e) {
-            adminView.appendChild(el('div', { className: 'admin-auth-wrap' }, [
-              el('div', { className: 'admin-auth-card', text: 'Could not reach admin server.' })
-            ]));
-            return;
-          }
-
-          if (!adminToken) {
-            renderAdminAuth(status.configured);
+          if (!fbUser || !fbIsAdmin) {
+            renderAdminAuth();
             return;
           }
 
           try {
             await loadAdminDashboardData();
           } catch (err) {
+            adminView.appendChild(el('div', { className: 'admin-auth-wrap' }, [
+              el('div', { className: 'admin-auth-card' }, [
+                el('h2', { style: 'margin:0 0 8px;font-size:20px;font-weight:500;', text: 'Could not load dashboard' }),
+                el('p', { style: 'font-size:13px;color:var(--muted);margin:0 0 18px;', text: 'Make sure your Firestore security rules are published and your admin email is verified.' }),
+                el('button', { className: 'btn btn-primary', type: 'button', text: 'Retry', onClick: function () { renderAdminView(); } })
+              ])
+            ]));
             return;
           }
 
           var sidebar = el('aside', { className: 'admin-sidebar' }, [
             el('div', { style: 'padding:0 12px 14px;border-bottom:1px solid var(--border);margin-bottom:8px;' }, [
-              el('div', { style: 'font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent);font-weight:600;', text: 'Admin Console' }),
-              el('div', { style: 'font-size:12.5px;color:var(--muted);margin-top:4px;overflow:hidden;text-overflow:ellipsis;', text: adminEmail || 'Administrator' })
+              el('div', { style: 'font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent);font-weight:600;', text: 'Style Tower Admin' }),
+              el('div', { style: 'font-size:12.5px;color:var(--muted);margin-top:4px;overflow:hidden;text-overflow:ellipsis;', text: (fbUser && fbUser.email) || adminEmail || 'Administrator' })
             ]),
             el('button', {
               type: 'button',
@@ -3684,9 +3744,21 @@
             }),
             el('button', {
               type: 'button',
+              className: 'admin-nav-btn' + (adminTab === 'categories' ? ' active' : ''),
+              text: 'Categories (' + adminDashboard.stats.totalCategories + ')',
+              onClick: function () { adminTab = 'categories'; renderAdminView(); }
+            }),
+            el('button', {
+              type: 'button',
               className: 'admin-nav-btn' + (adminTab === 'orders' ? ' active' : ''),
               text: 'Orders (' + adminDashboard.stats.totalOrders + ')',
               onClick: function () { adminTab = 'orders'; renderAdminView(); }
+            }),
+            el('button', {
+              type: 'button',
+              className: 'admin-nav-btn' + (adminTab === 'customers' ? ' active' : ''),
+              text: 'Customers (' + adminDashboard.stats.totalCustomers + ')',
+              onClick: function () { adminTab = 'customers'; renderAdminView(); }
             }),
             el('button', {
               type: 'button',
@@ -3694,10 +3766,7 @@
               style: 'margin-top:auto;color:var(--danger);',
               text: 'Sign Out',
               onClick: async function () {
-                await fetch('/api/admin/logout', {
-                  method: 'POST',
-                  headers: { Authorization: 'Bearer ' + adminToken }
-                }).catch(function () {});
+                if (window.StyleTowerFB) await window.StyleTowerFB.signOut().catch(function () {});
                 adminToken = '';
                 adminEmail = '';
                 adminDashboard = null;
@@ -3710,6 +3779,8 @@
           var main = el('main', { className: 'admin-main' });
           if (adminTab === 'overview') renderAdminOverview(main);
           else if (adminTab === 'products') renderAdminProducts(main);
+          else if (adminTab === 'categories') renderAdminCategories(main);
+          else if (adminTab === 'customers') renderAdminCustomers(main);
           else renderAdminOrders(main);
 
           adminView.appendChild(el('div', { className: 'admin-shell' }, [sidebar, main]));
@@ -3791,20 +3862,21 @@
           };
         }
 
-        async function renderLoginView(fromAdminRoute) {
+        function createBrandWordmarkNode() {
+          return el('div', { className: 'wordmark', style: 'position:static;transform:none;display:inline-flex;justify-content:flex-start;pointer-events:none;margin-bottom:14px;' }, [
+            el('span', { className: 'wordmark-style', text: 'Style' }),
+            el('span', { className: 'wordmark-sep', 'aria-hidden': 'true' }),
+            el('span', { className: 'wordmark-tower', text: 'Tower' })
+          ]);
+        }
+
+        async function renderLoginView() {
           loginView.innerHTML = '';
-
-          var status = { configured: false };
-          try {
-            status = await loadAdminStatus();
-          } catch (e) {
-            status = { configured: adminConfigured };
-          }
-
+          var fb = await whenFBReady();
           var card = el('div', { className: 'auth-card' });
 
-          // Already signed in as admin
-          if (adminToken) {
+          // Signed-in view (pure customer account for customers; admin button ONLY for verified admins)
+          if (fbUser) {
             var iconWrap = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
             iconWrap.setAttribute('width', '22');
             iconWrap.setAttribute('height', '22');
@@ -3821,42 +3893,118 @@
             iconWrap.appendChild(shield);
             iconWrap.appendChild(check);
 
+            card.appendChild(createBrandWordmarkNode());
             card.appendChild(el('div', { className: 'auth-signed-badge' }, [iconWrap]));
             card.appendChild(el('div', {
               style: 'font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:6px;',
-              text: 'Signed In as Admin'
+              text: fbIsAdmin ? 'STYLE TOWER MANAGEMENT' : 'STYLE TOWER ACCOUNT'
             }));
-            card.appendChild(el('h1', { style: 'margin:0 0 8px;font-size:26px;font-weight:500;', text: 'Admin Session Active' }));
+            card.appendChild(el('h1', {
+              style: 'margin:0 0 8px;font-size:26px;font-weight:500;',
+              text: fbUser.displayName || 'Welcome Back'
+            }));
             card.appendChild(el('p', {
-              style: 'font-size:13.5px;color:var(--muted);margin:0 0 22px;line-height:1.55;',
-              text: 'You are currently authenticated as ' + (adminEmail || 'Administrator') + '.'
+              style: 'font-size:13.5px;color:var(--muted);margin:0 0 18px;line-height:1.55;',
+              text: fbUser.email || ''
             }));
-            card.appendChild(el('div', { style: 'display:flex;flex-direction:column;gap:10px;' }, [
-              el('button', {
+
+            var verifyHost = el('div');
+            if (!fbUser.emailVerified) {
+              verifyHost.appendChild(el('div', { className: 'alert-box alert-warn', style: 'margin-bottom:16px;' }, [
+                el('div', { text: 'Please verify your email address to complete orders securely.' }),
+                el('div', { style: 'display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;' }, [
+                  el('button', {
+                    type: 'button',
+                    className: 'btn btn-outline',
+                    style: 'padding:6px 12px;font-size:12px;',
+                    text: 'Resend Email',
+                    onClick: async function () {
+                      try {
+                        await fb.resendVerification();
+                        showToast('Verification email sent');
+                      } catch (err) {
+                        showToast(fb.formatAuthError(err));
+                      }
+                    }
+                  }),
+                  el('button', {
+                    type: 'button',
+                    className: 'btn btn-primary',
+                    style: 'padding:6px 12px;font-size:12px;',
+                    text: 'Refresh Status',
+                    onClick: async function () {
+                      var updated = await fb.reloadUser();
+                      if (updated) {
+                        fbUser = updated.user;
+                        fbIsAdmin = updated.isAdmin;
+                        adminToken = fbIsAdmin ? 'active' : '';
+                        adminEmail = fbUser.email || '';
+                        renderLoginView();
+                      }
+                    }
+                  })
+                ])
+              ]));
+            }
+            card.appendChild(verifyHost);
+
+            var ordersHost = el('div', { style: 'margin-bottom:18px;' });
+            if (!fbIsAdmin) {
+              ordersHost.appendChild(el('div', { style: 'font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;', text: 'Your Orders' }));
+              var loadingNote = el('div', { style: 'font-size:13px;color:var(--muted);', text: 'Loading orders...' });
+              ordersHost.appendChild(loadingNote);
+              fb.fetchMyOrders().then(function (orders) {
+                ordersHost.innerHTML = '';
+                ordersHost.appendChild(el('div', { style: 'font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;', text: 'Your Orders (' + orders.length + ')' }));
+                if (!orders.length) {
+                  ordersHost.appendChild(el('div', { style: 'font-size:13px;color:var(--muted);padding:10px 0;', text: 'No orders placed yet.' }));
+                } else {
+                  orders.slice(0, 5).forEach(function (o) {
+                    ordersHost.appendChild(el('div', { style: 'display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px;background:rgba(255,255,255,0.7);' }, [
+                      el('div', null, [
+                        el('div', { style: 'font-size:13px;font-weight:500;', text: o.id }),
+                        el('div', { style: 'font-size:11.5px;color:var(--muted);', text: new Date(o.createdAt).toLocaleDateString('en-IN') + ' · ' + o.status })
+                      ]),
+                      el('strong', { style: 'font-size:13px;font-variant-numeric:tabular-nums;', text: formatINR(o.total) })
+                    ]));
+                  });
+                }
+              }).catch(function () {
+                loadingNote.textContent = 'Could not load order history right now.';
+              });
+            }
+            card.appendChild(ordersHost);
+
+            var actionBtns = [];
+            if (fbIsAdmin) {
+              actionBtns.push(el('button', {
                 type: 'button',
                 className: 'btn btn-primary',
                 style: 'width:100%;padding:12px;',
                 text: 'Open Admin Panel',
                 onClick: function () { navigate('/admin'); }
-              }),
-              el('button', {
+              }));
+            } else {
+              actionBtns.push(el('button', {
                 type: 'button',
-                className: 'btn btn-outline',
+                className: 'btn btn-primary',
                 style: 'width:100%;padding:12px;',
-                text: 'Sign Out',
-                onClick: async function () {
-                  await fetch('/api/admin/logout', {
-                    method: 'POST',
-                    headers: { Authorization: 'Bearer ' + adminToken }
-                  }).catch(function () {});
-                  adminToken = '';
-                  adminEmail = '';
-                  adminDashboard = null;
-                  showToast('Signed out');
-                  renderLoginView(false);
-                }
-              })
-            ]));
+                text: 'Browse Collection',
+                onClick: function () { navigate('/collection'); }
+              }));
+            }
+            actionBtns.push(el('button', {
+              type: 'button',
+              className: 'btn btn-outline',
+              style: 'width:100%;padding:12px;',
+              text: 'Sign Out',
+              onClick: async function () {
+                await fb.signOut().catch(function () {});
+                showToast('Signed out');
+                renderLoginView();
+              }
+            }));
+            card.appendChild(el('div', { style: 'display:flex;flex-direction:column;gap:10px;' }, actionBtns));
             card.appendChild(el('div', { className: 'auth-footer' }, [
               el('button', { type: 'button', className: 'auth-text-btn', text: 'Back to Store', onClick: function () { navigate('/'); } })
             ]));
@@ -3874,27 +4022,17 @@
             noticeBox.textContent = '';
           }
 
-          if (loginMode === 'setup' && status.configured) {
-            loginMode = 'signin';
-            if (window.location.search) window.history.replaceState({}, '', '/login');
-          }
+          if (loginMode === 'setup') loginMode = 'signin';
 
-          var headingText = 'Welcome Back';
-          var subtitleText = 'Sign in with your email ID and password, or continue with Google.';
-          var eyebrowText = 'STYLE TOWER ACCOUNT';
+          var headingText = loginMode === 'signup' ? 'Create Account' : 'Welcome Back';
+          var subtitleText = loginMode === 'signup'
+            ? 'Join Style Tower for faster checkout, saved shopping bag, and order tracking.'
+            : 'Sign in with your email ID and password, or continue with Google.';
 
-          if (loginMode === 'signup') {
-            headingText = 'Create Account';
-            subtitleText = 'Customer signup UI is ready — database connection can be linked whenever you are ready.';
-          } else if (loginMode === 'setup') {
-            eyebrowText = 'STYLE TOWER MANAGEMENT';
-            headingText = 'Initial Admin Setup';
-            subtitleText = 'Create your first administrator login below. Once saved on the server, this setup locks automatically.';
-          }
-
+          card.appendChild(createBrandWordmarkNode());
           card.appendChild(el('div', {
             style: 'font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:8px;',
-            text: eyebrowText
+            text: 'STYLE TOWER ACCOUNT'
           }));
           card.appendChild(el('h1', { style: 'margin:0 0 8px;font-size:27px;font-weight:500;letter-spacing:-0.01em;', text: headingText }));
           card.appendChild(el('p', {
@@ -3902,30 +4040,27 @@
             text: subtitleText
           }));
 
-          // Mode tabs (Sign In / Create Account)
-          if (loginMode !== 'setup') {
-            card.appendChild(el('div', { className: 'auth-tabs', role: 'tablist' }, [
-              el('button', {
-                type: 'button',
-                role: 'tab',
-                className: 'auth-tab' + (loginMode === 'signin' ? ' active' : ''),
-                text: 'Sign In',
-                onClick: function () { loginMode = 'signin'; renderLoginView(false); }
-              }),
-              el('button', {
-                type: 'button',
-                role: 'tab',
-                className: 'auth-tab' + (loginMode === 'signup' ? ' active' : ''),
-                text: 'Create Account',
-                onClick: function () { loginMode = 'signup'; renderLoginView(false); }
-              })
-            ]));
-          }
+          card.appendChild(el('div', { className: 'auth-tabs', role: 'tablist' }, [
+            el('button', {
+              type: 'button',
+              role: 'tab',
+              className: 'auth-tab' + (loginMode === 'signin' ? ' active' : ''),
+              text: 'Sign In',
+              onClick: function () { loginMode = 'signin'; renderLoginView(); }
+            }),
+            el('button', {
+              type: 'button',
+              role: 'tab',
+              className: 'auth-tab' + (loginMode === 'signup' ? ' active' : ''),
+              text: 'Create Account',
+              onClick: function () { loginMode = 'signup'; renderLoginView(); }
+            })
+          ]));
 
           if (loginMode === 'signin') {
             var emailIn = el('input', {
               className: 'input',
-              type: 'text',
+              type: 'email',
               inputmode: 'email',
               autocomplete: 'username',
               placeholder: 'you@example.com',
@@ -3948,56 +4083,43 @@
               onSubmit: async function (e) {
                 e.preventDefault();
                 clearNotice();
-                var emailVal = emailIn.value.trim();
-                var passVal = pw.input.value;
-                if (!emailVal || !passVal) {
-                  showNotice('error', 'Please enter both your email ID and password.');
-                  return;
-                }
-
                 submitBtn.disabled = true;
                 try {
-                  var latestStatus = await loadAdminStatus();
-                  if (latestStatus.configured) {
-                    var res = await fetch('/api/admin/login', {
-                      method: 'POST',
-                      headers: { 'Content-Type': 'application/json' },
-                      body: JSON.stringify({ email: emailVal, password: passVal })
-                    });
-                    var data = await res.json().catch(function () { return {}; });
-                    if (res.ok && data.token) {
-                      adminToken = data.token;
-                      adminEmail = data.email;
-                      showToast('Signed in successfully');
-                      navigate('/admin');
-                      return;
-                    }
-                  }
-                  showNotice(
-                    'info',
-                    'Customer accounts will be available once the database is connected. Please try again later.'
-                  );
+                  var res = await fb.signInEmail(emailIn.value, pw.input.value);
+                  fbUser = res.user;
+                  fbIsAdmin = res.isAdmin;
+                  adminToken = res.isAdmin ? 'active' : '';
+                  adminEmail = res.user.email || '';
+                  showToast('Signed in successfully');
+                  navigate(res.isAdmin ? '/admin' : '/');
                 } catch (err) {
-                  showNotice('error', 'Could not reach the server. Please try again.');
-                } finally {
+                  showNotice('error', fb.formatAuthError(err));
                   submitBtn.disabled = false;
                 }
               }
             }, [
               noticeBox,
-              el('div', { className: 'form-field' }, [
-                el('label', { text: 'Email ID' }),
-                emailIn
-              ]),
+              el('div', { className: 'form-field' }, [el('label', { text: 'Email ID' }), emailIn]),
               el('div', { className: 'form-field' }, [
                 el('div', { className: 'auth-row-between' }, [
-                  el('label', { text: 'Password / PIN' }),
+                  el('label', { text: 'Password' }),
                   el('button', {
                     type: 'button',
                     className: 'auth-text-btn',
                     text: 'Forgot password?',
-                    onClick: function () {
-                      showNotice('info', 'Password reset will be enabled once the customer database is connected.');
+                    onClick: async function () {
+                      var targetEmail = emailIn.value.trim();
+                      if (!targetEmail) {
+                        showNotice('info', 'Enter your email ID above, then click Forgot password.');
+                        emailIn.focus();
+                        return;
+                      }
+                      try {
+                        await fb.resetPassword(targetEmail);
+                        showNotice('success', 'Password reset email sent to ' + targetEmail + '. Check your inbox.');
+                      } catch (err) {
+                        showNotice('error', fb.formatAuthError(err));
+                      }
                     }
                   })
                 ]),
@@ -4007,48 +4129,54 @@
             ]);
 
             card.appendChild(signInForm);
-
             card.appendChild(el('div', { className: 'auth-divider', text: 'OR' }));
             card.appendChild(el('button', {
               type: 'button',
               className: 'btn-google',
-              onClick: function () {
-                showNotice('info', 'Google Sign-In is ready on this page and will activate once authentication and the database are connected.');
+              onClick: async function () {
+                clearNotice();
+                try {
+                  var res = await fb.signInGoogle();
+                  fbUser = res.user;
+                  fbIsAdmin = res.isAdmin;
+                  adminToken = res.isAdmin ? 'active' : '';
+                  adminEmail = res.user.email || '';
+                  showToast('Signed in with Google');
+                  navigate(res.isAdmin ? '/admin' : '/');
+                } catch (err) {
+                  showNotice('error', fb.formatAuthError(err));
+                }
               }
             }, [createGoogleIconSvg(), document.createTextNode('Continue with Google')]));
-          } else if (loginMode === 'signup') {
-            var nameIn = el('input', {
-              className: 'input',
-              type: 'text',
-              autocomplete: 'name',
-              placeholder: 'Your full name',
-              required: true
-            });
-            var regEmailIn = el('input', {
-              className: 'input',
-              type: 'email',
-              autocomplete: 'email',
-              placeholder: 'you@example.com',
-              required: true
-            });
-            var phoneIn = el('input', {
-              className: 'input',
-              type: 'tel',
-              inputmode: 'numeric',
-              autocomplete: 'tel-national',
-              placeholder: '98765 43210'
-            });
-            var regPw = createPasswordField({
-              placeholder: 'Create a password or PIN',
-              autocomplete: 'new-password',
-              required: true
-            });
+          } else {
+            var nameIn = el('input', { className: 'input', type: 'text', autocomplete: 'name', placeholder: 'Your full name', required: true });
+            var regEmailIn = el('input', { className: 'input', type: 'email', autocomplete: 'email', placeholder: 'you@example.com', required: true });
+            var phoneIn = el('input', { className: 'input', type: 'tel', inputmode: 'numeric', autocomplete: 'tel-national', placeholder: '98765 43210' });
+            var regPw = createPasswordField({ placeholder: 'Minimum 6 characters', autocomplete: 'new-password', required: true });
+            var regBtn = el('button', { className: 'btn btn-primary', type: 'submit', style: 'width:100%;padding:12.5px;font-size:13.5px;', text: 'Create Account' });
 
             var signUpForm = el('form', {
               style: 'display:flex;flex-direction:column;gap:14px;',
-              onSubmit: function (e) {
+              onSubmit: async function (e) {
                 e.preventDefault();
-                showNotice('info', 'Account registration UI is ready. Customer details are not saved yet because the database is not connected.');
+                clearNotice();
+                if (regPw.input.value.length < 6) {
+                  showNotice('error', 'Password must be at least 6 characters.');
+                  return;
+                }
+                regBtn.disabled = true;
+                try {
+                  var res = await fb.signUpEmail(nameIn.value, regEmailIn.value, regPw.input.value, phoneIn.value);
+                  fbUser = res.user;
+                  fbIsAdmin = res.isAdmin;
+                  adminToken = res.isAdmin ? 'active' : '';
+                  adminEmail = res.user.email || '';
+                  showToast(res.verificationSent ? 'Account created — verification email sent' : 'Account created');
+                  renderLoginView();
+                } catch (err) {
+                  showNotice('error', fb.formatAuthError(err));
+                  regBtn.disabled = false;
+                }
               }
             }, [
               noticeBox,
@@ -4061,13 +4189,8 @@
                   phoneIn
                 ])
               ]),
-              el('div', { className: 'form-field' }, [el('label', { text: 'Password / PIN' }), regPw.node]),
-              el('button', {
-                className: 'btn btn-primary',
-                type: 'submit',
-                style: 'width:100%;padding:12.5px;font-size:13.5px;',
-                text: 'Create Account'
-              })
+              el('div', { className: 'form-field' }, [el('label', { text: 'Password' }), regPw.node]),
+              regBtn
             ]);
 
             card.appendChild(signUpForm);
@@ -4075,85 +4198,32 @@
             card.appendChild(el('button', {
               type: 'button',
               className: 'btn-google',
-              onClick: function () {
-                showNotice('info', 'Google Sign-In is ready on this page and will activate once authentication and the database are connected.');
-              }
-            }, [createGoogleIconSvg(), document.createTextNode('Sign up with Google')]));
-          } else {
-            // First-run admin setup
-            var setupEmailIn = el('input', {
-              className: 'input',
-              type: 'email',
-              autocomplete: 'username',
-              placeholder: 'admin@styletower.in',
-              required: true
-            });
-            var setupPw = createPasswordField({
-              placeholder: 'Minimum 8 characters',
-              autocomplete: 'new-password',
-              required: true
-            });
-            var setupBtn = el('button', {
-              className: 'btn btn-primary',
-              type: 'submit',
-              style: 'width:100%;padding:12.5px;font-size:13.5px;',
-              text: 'Create Admin Account & Open Panel'
-            });
-
-            var setupForm = el('form', {
-              style: 'display:flex;flex-direction:column;gap:14px;',
-              onSubmit: async function (e) {
-                e.preventDefault();
+              onClick: async function () {
                 clearNotice();
-                setupBtn.disabled = true;
                 try {
-                  var res = await fetch('/api/admin/bootstrap', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email: setupEmailIn.value.trim(), password: setupPw.input.value })
-                  });
-                  var data = await res.json().catch(function () { return {}; });
-                  if (!res.ok) throw new Error(data.error || 'Could not create admin account.');
-                  adminToken = data.token;
-                  adminEmail = data.email;
-                  loginMode = 'signin';
-                  showToast('Admin account created — opening Admin Panel');
-                  navigate('/admin');
+                  var res = await fb.signInGoogle();
+                  fbUser = res.user;
+                  fbIsAdmin = res.isAdmin;
+                  adminToken = res.isAdmin ? 'active' : '';
+                  adminEmail = res.user.email || '';
+                  showToast('Signed in with Google');
+                  navigate(res.isAdmin ? '/admin' : '/');
                 } catch (err) {
-                  showNotice('error', err.message);
-                  setupBtn.disabled = false;
+                  showNotice('error', fb.formatAuthError(err));
                 }
               }
-            }, [
-              noticeBox,
-              el('div', { className: 'form-field' }, [el('label', { text: 'Admin Email ID' }), setupEmailIn]),
-              el('div', { className: 'form-field' }, [el('label', { text: 'Admin Password' }), setupPw.node]),
-              setupBtn
-            ]);
-            card.appendChild(setupForm);
+            }, [createGoogleIconSvg(), document.createTextNode('Sign up with Google')]));
           }
 
-          var footerChildren = [];
-          if (loginMode === 'setup') {
-            footerChildren.push(el('button', {
+          card.appendChild(el('div', { className: 'auth-footer' }, [
+            el('button', {
               type: 'button',
               className: 'auth-text-btn',
-              text: 'Back to Sign In',
-              onClick: function () {
-                loginMode = 'signin';
-                if (window.location.search) window.history.replaceState({}, '', '/login');
-                renderLoginView(false);
-              }
-            }));
-          }
-          footerChildren.push(el('button', {
-            type: 'button',
-            className: 'auth-text-btn',
-            style: 'color:var(--muted);',
-            text: 'Back to Store',
-            onClick: function () { navigate('/'); }
-          }));
-          card.appendChild(el('div', { className: 'auth-footer' }, footerChildren));
+              style: 'color:var(--muted);',
+              text: 'Back to Store',
+              onClick: function () { navigate('/'); }
+            })
+          ]));
 
           loginView.appendChild(el('div', { className: 'auth-wrap' }, [card]));
         }
@@ -4166,7 +4236,7 @@
           currentRoute = '/login';
           adminView.classList.add('hidden');
           loginView.classList.remove('hidden');
-          renderLoginView(false);
+          renderLoginView();
         }
 
         function renderAdminOverview(container) {
@@ -4197,30 +4267,35 @@
             ])
           );
 
-          // Real API Integration Status panel
+          // Safe non-destructive starter seed button
+          var seedBtn = el('button', {
+            className: 'btn btn-outline',
+            type: 'button',
+            text: 'Seed Starter Catalogue (Skips Existing)',
+            onClick: async function () {
+              seedBtn.disabled = true;
+              seedBtn.textContent = 'Seeding...';
+              try {
+                var fb = await whenFBReady();
+                var res = await fb.seedStarterCatalogue();
+                showToast('Added ' + res.addedProducts + ' products & ' + res.addedCategories + ' categories (existing kept untouched)');
+                await fetchCatalog();
+                await renderAdminView();
+              } catch (err) {
+                showToast(err.message || 'Seed failed — check Firestore rules');
+                seedBtn.disabled = false;
+                seedBtn.textContent = 'Seed Starter Catalogue (Skips Existing)';
+              }
+            }
+          });
+
           container.appendChild(
-            el('div', { className: 'panel' }, [
-              el('h2', { className: 'panel-title', text: 'Server Processing Integrations' }),
-              el('div', { className: 'form-grid' }, [
-                el('div', { className: 'alert-box ' + (integ.removeBg ? 'alert-success' : 'alert-warn') }, [
-                  el('strong', { text: 'Background Removal (remove.bg): ' + (integ.removeBg ? 'Connected' : 'Setup Needed') }),
-                  el('div', {
-                    style: 'margin-top:4px;',
-                    text: integ.removeBg
-                      ? 'Automatic transparent PNG cutouts are active via server-side API.'
-                      : 'Add REMOVE_BG_API_KEY in Settings > Secrets to enable automatic background removal on new uploads.'
-                  })
-                ]),
-                el('div', { className: 'alert-box ' + (integ.virtualTryOn ? 'alert-success' : 'alert-warn') }, [
-                  el('strong', { text: 'AI Virtual Try-On (fashn.ai): ' + (integ.virtualTryOn ? 'Connected' : 'Setup Needed') }),
-                  el('div', {
-                    style: 'margin-top:4px;',
-                    text: integ.virtualTryOn
-                      ? 'Automatic on-model try-on plate generation is active.'
-                      : 'Add FASHN_API_KEY in Settings > Secrets to generate AI model try-on plates for newly uploaded jackets.'
-                  })
-                ])
-              ])
+            el('div', { className: 'panel', style: 'display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;' }, [
+              el('div', null, [
+                el('h2', { className: 'panel-title', style: 'margin-bottom:4px;', text: 'Starter Catalogue Sync' }),
+                el('div', { style: 'font-size:13px;color:var(--muted);', text: 'Adds missing Style Tower starter products and categories without overwriting existing records. Orders: ' + (s.totalOrders || 0) + ' · Customers: ' + (s.totalCustomers || 0) })
+              ]),
+              seedBtn
             ])
           );
 
@@ -4401,6 +4476,97 @@
           );
         }
 
+        function renderAdminCategories(container) {
+          container.appendChild(el('h1', { style: 'margin:0 0 20px;font-size:28px;font-weight:500;', text: 'Categories' }));
+          var nameIn = el('input', { className: 'input', type: 'text', placeholder: 'e.g. Leather Jackets', required: true });
+          var orderIn = el('input', { className: 'input', type: 'number', min: '0', value: String((adminDashboard.categories || []).length + 1) });
+          var addForm = el('form', {
+            className: 'panel',
+            style: 'display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;',
+            onSubmit: async function (e) {
+              e.preventDefault();
+              try {
+                var fb = await whenFBReady();
+                await fb.saveCategory(nameIn.value, Number(orderIn.value) || 0);
+                nameIn.value = '';
+                showToast('Category saved');
+                await fetchCatalog();
+                await renderAdminView();
+              } catch (err) {
+                showToast(err.message || 'Could not save category');
+              }
+            }
+          }, [
+            el('div', { className: 'form-field', style: 'flex:1;min-width:200px;' }, [el('label', { text: 'Category Name' }), nameIn]),
+            el('div', { className: 'form-field', style: 'width:110px;' }, [el('label', { text: 'Sort Order' }), orderIn]),
+            el('button', { className: 'btn btn-primary', type: 'submit', text: '+ Add Category' })
+          ]);
+          container.appendChild(addForm);
+
+          var cats = adminDashboard.categories || [];
+          if (!cats.length) {
+            container.appendChild(el('div', { className: 'panel', style: 'text-align:center;color:var(--muted);padding:36px;', text: 'No categories added yet. Add one above or seed the starter catalogue from Overview.' }));
+            return;
+          }
+          var tbody = el('tbody');
+          cats.forEach(function (c) {
+            tbody.appendChild(el('tr', null, [
+              el('td', { style: 'font-weight:500;', text: c.name }),
+              el('td', { style: 'color:var(--muted);', text: c.slug }),
+              el('td', { text: String(c.sortOrder) }),
+              el('td', { style: 'text-align:right;' }, [
+                el('button', {
+                  type: 'button',
+                  className: 'btn btn-danger',
+                  style: 'padding:6px 12px;font-size:12px;',
+                  text: 'Delete',
+                  onClick: async function () {
+                    try {
+                      var fb = await whenFBReady();
+                      await fb.deleteCategory(c.id);
+                      showToast('Category deleted');
+                      await fetchCatalog();
+                      await renderAdminView();
+                    } catch (err) {
+                      showToast(err.message || 'Delete failed');
+                    }
+                  }
+                })
+              ])
+            ]));
+          });
+          container.appendChild(el('div', { className: 'panel admin-table-wrap' }, [
+            el('table', { className: 'admin-table' }, [
+              el('thead', null, [el('tr', null, [el('th', { text: 'Name' }), el('th', { text: 'Slug' }), el('th', { text: 'Order' }), el('th', { text: '' })])]),
+              tbody
+            ])
+          ]));
+        }
+
+        function renderAdminCustomers(container) {
+          container.appendChild(el('h1', { style: 'margin:0 0 20px;font-size:28px;font-weight:500;', text: 'Customers' }));
+          var list = adminDashboard.customers || [];
+          if (!list.length) {
+            container.appendChild(el('div', { className: 'panel', style: 'text-align:center;color:var(--muted);padding:48px;', text: 'No customers registered yet.' }));
+            return;
+          }
+          var tbody = el('tbody');
+          list.forEach(function (c) {
+            tbody.appendChild(el('tr', null, [
+              el('td', { style: 'font-weight:500;', text: c.name || 'Customer' }),
+              el('td', { text: c.email }),
+              el('td', { text: c.phone || '—' }),
+              el('td', { style: 'font-size:12px;color:var(--muted);', text: new Date(c.createdAt).toLocaleDateString('en-IN') })
+            ]));
+          });
+          container.appendChild(el('div', { className: 'panel admin-table-wrap' }, [
+            el('table', { className: 'admin-table' }, [
+              el('thead', null, [el('tr', null, [el('th', { text: 'Name' }), el('th', { text: 'Email' }), el('th', { text: 'Phone' }), el('th', { text: 'Joined' })])]),
+              tbody
+            ])
+          ]));
+        }
+
         function renderAdminOrders(container) {
           container.appendChild(el('h1', { style: 'margin:0 0 20px;font-size:28px;font-weight:500;', text: 'Customer Orders' }));
           if (!adminDashboard.orders.length) {
@@ -4408,7 +4574,23 @@
             return;
           }
           var tbody = el('tbody');
+          var statuses = ['Placed', 'Confirmed', 'Shipped', 'Delivered', 'Cancelled'];
           adminDashboard.orders.forEach(function (o) {
+            var statusSel = el('select', {
+              className: 'mini-select',
+              onChange: async function () {
+                try {
+                  var fb = await whenFBReady();
+                  await fb.updateOrderStatus(o.id, statusSel.value);
+                  showToast('Order ' + o.id + ' set to ' + statusSel.value);
+                } catch (err) {
+                  showToast(err.message || 'Status update failed');
+                }
+              }
+            }, statuses.map(function (st) {
+              return el('option', { value: st, selected: st === o.status, text: st });
+            }));
+
             tbody.appendChild(
               el('tr', null, [
                 el('td', { style: 'font-weight:500;', text: o.id }),
@@ -4416,9 +4598,10 @@
                   el('div', { text: o.customerName }),
                   el('div', { style: 'font-size:11px;color:var(--muted);', text: o.email })
                 ]),
-                el('td', { text: o.city + ', ' + o.state + ' (' + o.pinCode + ')' }),
-                el('td', { text: o.items.map(function (i) { return i.name + ' ×' + i.quantity; }).join(', ') }),
+                el('td', { text: (o.city || '') + (o.pincode ? ' (' + o.pincode + ')' : '') }),
+                el('td', { text: o.items.map(function (i) { return i.name + ' ×' + (i.qty || i.quantity || 1); }).join(', ') }),
                 el('td', { style: 'font-weight:500;font-variant-numeric:tabular-nums;', text: formatINR(o.total) }),
+                el('td', null, [statusSel]),
                 el('td', { style: 'font-size:12px;color:var(--muted);', text: new Date(o.createdAt).toLocaleString('en-IN') })
               ])
             );
@@ -4433,6 +4616,7 @@
                     el('th', { text: 'Location' }),
                     el('th', { text: 'Items' }),
                     el('th', { text: 'Total (INR)' }),
+                    el('th', { text: 'Status' }),
                     el('th', { text: 'Placed' })
                   ])
                 ]),
@@ -4460,14 +4644,14 @@
                 text: 'Delete Product',
                 onClick: async function () {
                   try {
-                    var res = await adminFetch('/api/admin/products/' + encodeURIComponent(product.id), { method: 'DELETE' });
-                    if (!res.ok) throw new Error('Delete failed');
+                    var fb = await whenFBReady();
+                    await fb.deleteProduct(product.id);
                     host.innerHTML = '';
                     showToast('Deleted ' + product.name);
                     await fetchCatalog();
                     await renderAdminView();
                   } catch (err) {
-                    showToast(err.message);
+                    showToast(err.message || 'Delete failed');
                   }
                 }
               })
@@ -4654,45 +4838,34 @@
             state.pipelineError = '';
             state.pipelineStage = 'Uploading';
             renderPipeline();
-            var reader = new FileReader();
-            reader.onload = async function () {
-              try {
-                var res = await adminFetch('/api/admin/uploads', {
-                  method: 'POST',
-                  headers: { 'Content-Type': 'application/json' },
-                  body: JSON.stringify({ imageData: reader.result })
-                });
-                var data = await res.json();
-                if (!res.ok) throw new Error(data.error || 'Upload failed.');
-                if (slot === 'original') {
-                  state.originalImageUrl = data.url;
-                  state.packshotCrop = null;
-                  if (!state.packshotUrl) state.packshotUrl = data.url;
-                  state.pipelineStage = 'Generating preview';
-                  renderPipeline();
-                  renderPreviews();
-                  await runBgRemoval();
-                } else if (slot === 'packshot') {
-                  state.packshotUrl = data.url;
-                  state.packshotCrop = null;
-                  state.bgRemovalStatus = 'ready';
-                  state.pipelineStage = 'Ready to publish';
-                  renderPipeline();
-                  renderPreviews();
-                } else if (slot === 'wearPlate') {
-                  state.wearPlateUrl = data.url;
-                  state.tryOnStatus = 'ready';
-                  state.pipelineStage = 'Ready to publish';
-                  renderPipeline();
-                  renderPreviews();
-                }
-              } catch (err) {
-                state.pipelineStage = 'Processing failed';
-                state.pipelineError = err.message;
-                renderPipeline();
+            try {
+              var fb = await whenFBReady();
+              var prodId = (existing && existing.id) || (nameIn.value || 'product');
+              var url = await fb.uploadProductImage(prodId, file);
+              if (slot === 'original') {
+                state.originalImageUrl = url;
+                state.packshotCrop = null;
+                if (!state.packshotUrl) state.packshotUrl = url;
+                state.bgRemovalStatus = 'Ready';
+                state.pipelineStage = 'Ready to publish';
+              } else if (slot === 'packshot') {
+                state.packshotUrl = url;
+                state.packshotCrop = null;
+                state.bgRemovalStatus = 'Ready';
+                state.pipelineStage = 'Ready to publish';
+              } else if (slot === 'wearPlate') {
+                state.wearPlateUrl = url;
+                state.tryOnStatus = 'Ready';
+                state.pipelineStage = 'Ready to publish';
               }
-            };
-            reader.readAsDataURL(file);
+              renderPipeline();
+              renderPreviews();
+              showToast('Image uploaded to cloud storage');
+            } catch (err) {
+              state.pipelineStage = 'Processing failed';
+              state.pipelineError = err.message || 'Image upload failed. Enable Storage and publish storage.rules.';
+              renderPipeline();
+            }
           }
 
           async function runBgRemoval() {
@@ -4821,20 +4994,14 @@
                   tryOnStatus: state.tryOnStatus
                 };
 
-                var url = isEdit ? '/api/admin/products/' + encodeURIComponent(existing.id) : '/api/admin/products';
-                var res = await adminFetch(url, {
-                  method: isEdit ? 'PUT' : 'POST',
-                  headers: { 'Content-Type': 'application/json' },
-                  body: JSON.stringify(payload)
-                });
-                var data = await res.json();
-                if (!res.ok) throw new Error(data.error || 'Could not save product.');
+                var fb = await whenFBReady();
+                await fb.saveProduct(payload, isEdit ? existing.id : undefined);
                 host.innerHTML = '';
                 showToast(isEdit ? 'Product updated' : 'Product published');
                 await fetchCatalog();
                 await renderAdminView();
               } catch (err) {
-                formErr.textContent = err.message;
+                formErr.textContent = err.message || 'Could not save product.';
                 formErr.classList.remove('hidden');
                 saveBtn.disabled = false;
               }
@@ -5065,11 +5232,38 @@
           window.setTimeout(runReveal, 350);
         }
 
-        // Boot
+        // Boot with Firebase Auth readiness & live cart sync
         updateBagBadge();
         startLoader();
-        fetchCatalog().then(function () {
-          applyRoute(window.location.pathname);
+        whenFBReady().then(function (fb) {
+          fb.onAuthChange(async function (authState) {
+            fbUser = authState.user;
+            fbIsAdmin = authState.isAdmin;
+            adminToken = authState.isAdmin ? 'active' : '';
+            adminEmail = (authState.user && authState.user.email) || '';
+
+            if (fbUser) {
+              try {
+                var remoteCart = await fb.fetchCart();
+                if (Array.isArray(remoteCart) && remoteCart.length > 0 && cart.length === 0) {
+                  cart = remoteCart;
+                  saveCart(true);
+                } else if (cart.length > 0 && (!remoteCart || remoteCart.length === 0)) {
+                  await fb.saveCart(cart);
+                }
+              } catch (e) {}
+            }
+
+            if (currentRoute === '/login') renderLoginView();
+            else if (currentRoute === '/admin') {
+              if (fbIsAdmin) renderAdminView();
+              else navigate('/login');
+            }
+          });
+
+          fetchCatalog().then(function () {
+            applyRoute(window.location.pathname);
+          });
         });
       })();
     </script>
