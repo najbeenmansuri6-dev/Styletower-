@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>VESTRA — Luxury Outerwear & Virtual Try-On</title>
-    <meta name="description" content="Explore VESTRA luxury menswear outerwear with interactive virtual try-on, INR pricing, and curated seasonal collections." />
-    <meta property="og:title" content="VESTRA — Luxury Outerwear & Virtual Try-On" />
-    <meta property="og:description" content="Explore VESTRA luxury menswear outerwear with interactive virtual try-on, INR pricing, and curated seasonal collections." />
+    <title>Style Tower — Luxury Outerwear & Virtual Try-On</title>
+    <meta name="description" content="Explore Style Tower luxury menswear outerwear with interactive virtual try-on, INR pricing, and curated seasonal collections." />
+    <meta property="og:title" content="Style Tower — Luxury Outerwear & Virtual Try-On" />
+    <meta property="og:description" content="Explore Style Tower luxury menswear outerwear with interactive virtual try-on, INR pricing, and curated seasonal collections." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -33,7 +33,7 @@
         --bg-top: #E9DDFB;
         --bg-mid: #F4EEFD;
         --bg-bottom: #FFFFFF;
-        --bg-gradient: linear-gradient(180deg, #E9DDFB 0%, #F2ECFC 40%, #FAF7FF 72%, #FFFFFF 100%);
+        --bg-gradient: linear-gradient(155deg, #E2D2FA 0%, #EFE6FC 42%, #FAF7FF 74%, #FFFFFF 100%);
         --nav-bg: rgba(255, 255, 255, 0.78);
         --surface: rgba(255, 255, 255, 0.86);
         --surface-solid: #FFFFFF;
@@ -164,13 +164,15 @@
         left: 50%;
         top: 50%;
         transform: translate(-50%, -50%);
+        display: inline-flex;
+        align-items: center;
+        gap: max(calc(7 * var(--u)), 5px);
         font-family: 'Archivo', 'Inter', sans-serif;
         font-weight: 800;
         font-stretch: 125%;
-        font-size: max(calc(19.5 * var(--u)), 17px);
-        letter-spacing: 0.01em;
+        font-size: max(calc(19 * var(--u)), 16px);
+        letter-spacing: 0.045em;
         line-height: 1;
-        color: var(--ink);
         text-decoration: none;
         white-space: nowrap;
         font-variation-settings: 'wdth' 125, 'wght' 800;
@@ -178,6 +180,31 @@
         background: none;
         border: 0;
         padding: 0;
+        text-transform: uppercase;
+      }
+
+      .wordmark-style {
+        color: var(--ink);
+        letter-spacing: 0.08em;
+      }
+
+      .wordmark-sep {
+        display: inline-block;
+        width: max(calc(2.5 * var(--u)), 2px);
+        height: max(calc(16 * var(--u)), 14px);
+        background: linear-gradient(180deg, #7C52D6 0%, #3E2375 100%);
+        border-radius: 2px;
+        transform: skewX(-16deg);
+      }
+
+      .wordmark-tower {
+        font-style: italic;
+        letter-spacing: 0.03em;
+        background: linear-gradient(135deg, #7C52D6 0%, #442384 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: #5C35A8;
       }
 
       .nav-right {
@@ -242,18 +269,20 @@
         -webkit-user-select: none;
       }
 
-      /* Pure soft lavender-to-white gradient with subtle right-corner depth */
+      /* Subtle editorial light behind the model over pure lavender-to-white backdrop */
       .hero::before {
         content: '';
         position: absolute;
         inset: 0;
         background:
-          radial-gradient(55% 45% at 88% 12%, rgba(214, 194, 249, 0.35) 0%, rgba(255, 255, 255, 0) 100%);
+          radial-gradient(48% 58% at 50% 48%, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0) 76%),
+          radial-gradient(50% 40% at 88% 12%, rgba(188, 158, 245, 0.28) 0%, rgba(255, 255, 255, 0) 100%),
+          radial-gradient(45% 40% at 10% 8%, rgba(215, 193, 252, 0.42) 0%, rgba(255, 255, 255, 0) 100%);
         pointer-events: none;
         z-index: 0;
       }
 
-      /* Plates container — tight silhouette-hugging fade to eliminate grey studio backdrop, zero colour overlay */
+      /* Plates container — genuine transparent RGBA cutouts, zero masks or grey backdrop */
       .plates {
         position: absolute;
         top: 0;
@@ -264,14 +293,7 @@
         z-index: 1;
         pointer-events: none;
         will-change: transform;
-        -webkit-mask-image:
-          linear-gradient(to right, transparent 0%, transparent 25%, rgba(0, 0, 0, 0.25) 29%, #000 34.5%, #000 64.5%, rgba(0, 0, 0, 0.25) 70%, transparent 74%, transparent 100%),
-          linear-gradient(to bottom, transparent 0%, transparent 4%, #000 10%, #000 92%, transparent 100%);
-        -webkit-mask-composite: source-in;
-        mask-image:
-          linear-gradient(to right, transparent 0%, transparent 25%, rgba(0, 0, 0, 0.25) 29%, #000 34.5%, #000 64.5%, rgba(0, 0, 0, 0.25) 70%, transparent 74%, transparent 100%),
-          linear-gradient(to bottom, transparent 0%, transparent 4%, #000 10%, #000 92%, transparent 100%);
-        mask-composite: intersect;
+        filter: drop-shadow(0 28px 44px rgba(56, 33, 98, 0.12));
       }
 
       .plate {
@@ -1594,7 +1616,13 @@
         }
 
         .wordmark {
-          font-size: 18px;
+          font-size: 15.5px;
+          gap: 5px;
+        }
+
+        .wordmark-sep {
+          width: 2px;
+          height: 13px;
         }
 
         .nav-right {
@@ -1602,14 +1630,7 @@
         }
 
         .plates {
-          -webkit-mask-image:
-            linear-gradient(to right, transparent 0%, transparent 25%, rgba(0, 0, 0, 0.25) 29%, #000 34.5%, #000 64.5%, rgba(0, 0, 0, 0.25) 70%, transparent 74%, transparent 100%),
-            linear-gradient(to bottom, transparent 0%, transparent 4%, #000 10%, #000 92%, transparent 100%);
-          -webkit-mask-composite: source-in;
-          mask-image:
-            linear-gradient(to right, transparent 0%, transparent 25%, rgba(0, 0, 0, 0.25) 29%, #000 34.5%, #000 64.5%, rgba(0, 0, 0, 0.25) 70%, transparent 74%, transparent 100%),
-            linear-gradient(to bottom, transparent 0%, transparent 4%, #000 10%, #000 92%, transparent 100%);
-          mask-composite: intersect;
+          filter: drop-shadow(0 18px 28px rgba(56, 33, 98, 0.11));
         }
 
         .copy {
@@ -1793,7 +1814,11 @@
         </button>
       </div>
 
-      <button class="wordmark" type="button" id="navHomeBtn" aria-label="VESTRA Home">VESTRA</button>
+      <button class="wordmark" type="button" id="navHomeBtn" aria-label="Style Tower Home">
+        <span class="wordmark-style">Style</span>
+        <span class="wordmark-sep" aria-hidden="true"></span>
+        <span class="wordmark-tower">Tower</span>
+      </button>
 
       <div class="nav-right">
         <button class="nav-icon-btn" type="button" id="navAdminBtn" aria-label="Admin Dashboard" title="Admin Dashboard">
@@ -1814,7 +1839,7 @@
     </header>
 
     <!-- HERO VIEW (/) -->
-    <main class="hero" id="heroView" aria-label="VESTRA outerwear virtual try-on hero">
+    <main class="hero" id="heroView" aria-label="Style Tower outerwear virtual try-on hero">
       <div class="tryon-pending-note hidden" id="tryOnPendingNote">Model wear plate pending AI processing in Admin</div>
       <div class="plates" id="plates" aria-hidden="true"></div>
       <div class="rail" id="rail" aria-label="Upcoming outerwear"></div>
@@ -1878,7 +1903,7 @@
     <section class="page-view hidden" id="collectionView" aria-label="Outerwear Collection">
       <div class="collection-header">
         <div>
-          <p class="collection-eyebrow">VESTRA ARCHIVE</p>
+          <p class="collection-eyebrow">STYLE TOWER ARCHIVE</p>
           <h1 class="collection-title">Outerwear Collection</h1>
           <p class="collection-subtitle">Architectural silhouettes designed for cold precision and effortless movement. Every garment updates live from our catalogue.</p>
         </div>
@@ -1902,7 +1927,7 @@
     </section>
 
     <!-- ADMIN VIEW (/admin) -->
-    <section class="hidden" id="adminView" aria-label="VESTRA Admin Dashboard"></section>
+    <section class="hidden" id="adminView" aria-label="Style Tower Admin Dashboard"></section>
 
     <!-- MODALS & DRAWERS -->
     <div id="quickViewHost"></div>
@@ -1973,6 +1998,9 @@
           if (typeof url !== 'string') return '';
           var trimmed = url.trim();
           if (/["'()\\]/.test(trimmed)) return '';
+          if (trimmed.startsWith('/api/plates/')) {
+            return /^\/api\/plates\/[a-z0-9-]+\.webp$/i.test(trimmed) ? trimmed : '';
+          }
           if (trimmed.startsWith('/api/media/')) {
             return /^\/api\/media\/[a-f0-9-]{8,64}\.(png|jpg|jpeg|webp)$/i.test(trimmed) ? trimmed : '';
           }
@@ -2415,6 +2443,9 @@
             wearImgMap[id].style.opacity = isTarget ? '1' : '0';
             wearImgMap[id].style.zIndex = isTarget ? '2' : '0';
           });
+          if (baseImgEl) {
+            baseImgEl.style.opacity = wearImgMap[p.id] ? '0' : '1';
+          }
 
           updateHeroMeta(p);
           updatePillContent(p);
@@ -2423,6 +2454,19 @@
         }
 
         // =================== BIDIRECTIONAL WEB ANIMATIONS SWAP (NO AUTOPLAY!) ===================
+        var activeSwapTimers = [];
+        var activeSwapAnims = [];
+
+        function clearSwapArtifacts() {
+          activeSwapTimers.forEach(function (id) { window.clearTimeout(id); });
+          activeSwapTimers = [];
+          activeSwapAnims.forEach(function (a) { try { a.cancel(); } catch (e) {} });
+          activeSwapAnims = [];
+          heroView.querySelectorAll('.flyer').forEach(function (f) {
+            if (f.parentNode) f.parentNode.removeChild(f);
+          });
+        }
+
         function runSwap(targetIdx, dir) {
           if (!heroProducts.length || heroProducts.length === 1) return;
           if (targetIdx === current) return;
@@ -2430,6 +2474,7 @@
           var direction = dir === -1 ? -1 : 1;
 
           if (reducedMotion) {
+            clearSwapArtifacts();
             current = targetIdx;
             targetActive = targetIdx;
             queued = null;
@@ -2442,6 +2487,7 @@
             return;
           }
 
+          clearSwapArtifacts();
           swapping = true;
           var A = current;
           var T = targetIdx;
@@ -2452,7 +2498,12 @@
           var imgA = wearImgMap[prodA.id] || null;
           var imgT = wearImgMap[prodT.id] || null;
 
-          // Keep previous worn plate opaque underneath; incoming plate fades on top
+          // Keep base model tee hidden whenever switching between worn jackets (no tee bleed!)
+          if (baseImgEl) {
+            baseImgEl.style.opacity = (!imgT || !imgA) ? '1' : '0';
+          }
+
+          // Layer wear plates for seamless alpha cross-dissolve
           Object.keys(wearImgMap).forEach(function (id) {
             var img = wearImgMap[id];
             if (img === imgA) {
@@ -2471,8 +2522,8 @@
           });
 
           // Title & Price roll (Forward: roll UP, Reverse: roll DOWN!)
-          var exitY = direction === 1 ? '-105%' : '105%';
-          var enterY = direction === 1 ? '105%' : '-105%';
+          var exitY = direction === 1 ? '-108%' : '108%';
+          var enterY = direction === 1 ? '108%' : '-108%';
 
           var oldTitleSpan = titleMask.querySelector('.roll-span');
           var oldPriceSpan = priceMask.querySelector('.roll-span');
@@ -2481,8 +2532,14 @@
           newTitleSpan.style.transform = 'translateY(' + enterY + ')';
           newPriceSpan.style.transform = 'translateY(' + enterY + ')';
 
-          if (oldTitleSpan) oldTitleSpan.classList.add('leaving');
-          if (oldPriceSpan) oldPriceSpan.classList.add('leaving');
+          if (oldTitleSpan) {
+            oldTitleSpan.classList.add('leaving');
+            oldTitleSpan.style.pointerEvents = 'none';
+          }
+          if (oldPriceSpan) {
+            oldPriceSpan.classList.add('leaving');
+            oldPriceSpan.style.pointerEvents = 'none';
+          }
 
           titleMask.appendChild(newTitleSpan);
           priceMask.appendChild(newPriceSpan);
@@ -2492,163 +2549,158 @@
             priceMask.style.minWidth = Math.max(oldPriceSpan ? oldPriceSpan.offsetWidth : 0, newPriceSpan.offsetWidth) + 'px';
           }
 
-          var exitOpts = { delay: 80, duration: 250, easing: 'cubic-bezier(.55,0,.8,.3)', fill: 'forwards' };
+          var exitOpts = { delay: 60, duration: 260, easing: 'cubic-bezier(.55,0,.8,.3)', fill: 'forwards' };
           if (oldTitleSpan) {
-            oldTitleSpan.animate([{ transform: 'translateY(0%)' }, { transform: 'translateY(' + exitY + ')' }], exitOpts);
+            activeSwapAnims.push(oldTitleSpan.animate([{ transform: 'translateY(0%)' }, { transform: 'translateY(' + exitY + ')' }], exitOpts));
           }
           if (oldPriceSpan) {
-            oldPriceSpan.animate([{ transform: 'translateY(0%)' }, { transform: 'translateY(' + exitY + ')' }], exitOpts);
+            activeSwapAnims.push(oldPriceSpan.animate([{ transform: 'translateY(0%)' }, { transform: 'translateY(' + exitY + ')' }], exitOpts));
           }
 
-          // Prepare bidirectional flying packshot
-          var railCandidate = direction === 1 ? railEl.querySelector('[data-product-idx="' + T + '"]') : null;
-          var wasInRail = Boolean(railCandidate);
+          var enterOpts = { delay: 290, duration: 460, easing: 'cubic-bezier(.22,.61,.36,1)', fill: 'both' };
+          var nTitleAnim = newTitleSpan.animate([{ transform: 'translateY(' + enterY + ')' }, { transform: 'translateY(0%)' }], enterOpts);
+          var nPriceAnim = newPriceSpan.animate([{ transform: 'translateY(' + enterY + ')' }, { transform: 'translateY(0%)' }], enterOpts);
+          activeSwapAnims.push(nTitleAnim, nPriceAnim);
+
+          // TRUE PHYSICAL MIRROR FLYING PACKSHOT:
+          // Forward (+1): Next packshot T lifts off RIGHT RAIL -> glides onto TORSO
+          // Reverse (-1): Current packshot A lifts off TORSO -> glides back onto RIGHT RAIL SLOT 0!
           var s = layout.railScale;
-          var dims = getPackshotDimensions(prodT, s);
-
-          var flyer = el('div', { className: 'flyer' });
-          applyProductVisual(flyer, prodT, dims.w, dims.h);
-
-          var startLeft;
-          var startTop = layout.railCy - dims.h / 2;
-
-          if (wasInRail && railCandidate) {
-            startLeft = parseFloat(railCandidate.style.left);
-            startTop = parseFloat(railCandidate.style.top);
-            railCandidate.parentNode.removeChild(railCandidate);
-          } else if (direction === -1) {
-            // Reverse swipe: bring previous garment packshot from the LEFT toward the torso!
-            startLeft = layout.phone ? -dims.w * 0.35 : 36 * layout.u;
-            flyer.style.opacity = '0';
-          } else {
-            startLeft = layout.slot0Left;
-            flyer.style.opacity = '0';
-          }
-
-          flyer.style.left = startLeft + 'px';
-          flyer.style.top = startTop + 'px';
-          heroView.appendChild(flyer);
-
-          // Fade remaining rail packshots out
-          var remainingRail = railEl.querySelectorAll('.packshot');
-          remainingRail.forEach(function (elNode) {
-            elNode.style.pointerEvents = 'none';
-            elNode.animate([{ opacity: 1 }, { opacity: 0 }], {
-              delay: 80,
-              duration: 200,
-              easing: 'linear',
-              fill: 'forwards'
-            });
-          });
-
-          // Glide flyer onto torso (right->left for next, left->right for prev)
-          var startCx = startLeft + dims.w / 2;
-          var startCy = startTop + dims.h / 2;
           var endCx = layout.ox + 1012 * layout.ps;
           var endCy = layout.oy + 710 * layout.ps;
-          var endScale = (0.86 * 600 * layout.ps) / (760 * s);
-          var dx = endCx - startCx;
-          var dy = endCy - startCy;
+          var flyer;
 
-          flyer.animate(
-            [
-              { transform: 'translate(0px, 0px) scale(1)' },
-              { transform: 'translate(' + dx + 'px, ' + dy + 'px) scale(' + endScale + ')' }
-            ],
-            {
-              delay: 50,
-              duration: 920,
-              easing: 'cubic-bezier(.22,.9,.3,1)',
-              fill: 'forwards'
-            }
-          );
+          if (direction === 1) {
+            var railCandidate = railEl.querySelector('[data-product-idx="' + T + '"]');
+            var wasInRail = Boolean(railCandidate);
+            var dimsT = getPackshotDimensions(prodT, s);
+            flyer = el('div', { className: 'flyer' });
+            applyProductVisual(flyer, prodT, dimsT.w, dimsT.h);
 
-          var opacityKeys = wasInRail
-            ? [
-                { opacity: 1, offset: 0 },
-                { opacity: 1, offset: 0.45 },
-                { opacity: 0.6, offset: 0.72 },
-                { opacity: 0, offset: 1 }
-              ]
-            : [
+            var startLeft = wasInRail && railCandidate ? parseFloat(railCandidate.style.left) : layout.slot0Left;
+            var startTop = wasInRail && railCandidate ? parseFloat(railCandidate.style.top) : (layout.railCy - dimsT.h / 2);
+            if (railCandidate && railCandidate.parentNode) railCandidate.parentNode.removeChild(railCandidate);
+            if (!wasInRail) flyer.style.opacity = '0';
+
+            flyer.style.left = startLeft + 'px';
+            flyer.style.top = startTop + 'px';
+            heroView.appendChild(flyer);
+
+            // Fade remaining rail items slightly left
+            railEl.querySelectorAll('.packshot').forEach(function (elNode) {
+              elNode.style.pointerEvents = 'none';
+              activeSwapAnims.push(elNode.animate(
+                [{ opacity: 1, transform: 'translateX(0px)' }, { opacity: 0, transform: 'translateX(-28px)' }],
+                { delay: 40, duration: 240, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' }
+              ));
+            });
+
+            var startCxT = startLeft + dimsT.w / 2;
+            var startCyT = startTop + dimsT.h / 2;
+            var scaleT = (0.86 * 600 * layout.ps) / (760 * s);
+            activeSwapAnims.push(flyer.animate(
+              [
+                { transform: 'translate(0px, 0px) scale(1)' },
+                { transform: 'translate(' + (endCx - startCxT) + 'px, ' + (endCy - startCyT) + 'px) scale(' + scaleT + ')' }
+              ],
+              { delay: 40, duration: 860, easing: 'cubic-bezier(.22,.88,.28,1)', fill: 'forwards' }
+            ));
+            var opKeysF = wasInRail
+              ? [{ opacity: 1, offset: 0 }, { opacity: 1, offset: 0.45 }, { opacity: 0.55, offset: 0.72 }, { opacity: 0, offset: 1 }]
+              : [{ opacity: 0, offset: 0 }, { opacity: 1, offset: 0.18 }, { opacity: 1, offset: 0.48 }, { opacity: 0.55, offset: 0.74 }, { opacity: 0, offset: 1 }];
+            var fOpAnim = flyer.animate(opKeysF, { delay: 40, duration: 920, easing: 'ease-in-out', fill: 'forwards' });
+            fOpAnim.onfinish = function () { if (flyer.parentNode) flyer.parentNode.removeChild(flyer); };
+            activeSwapAnims.push(fOpAnim);
+          } else {
+            // REVERSE (-1): Peel current worn jacket A off torso and dock smoothly into RIGHT RAIL SLOT 0!
+            var dimsA = getPackshotDimensions(prodA, s);
+            flyer = el('div', { className: 'flyer' });
+            applyProductVisual(flyer, prodA, dimsA.w, dimsA.h);
+
+            var dockLeft = layout.slot0Left;
+            var dockTop = layout.railCy - dimsA.h / 2;
+            var dockCx = dockLeft + dimsA.w / 2;
+            var dockCy = dockTop + dimsA.h / 2;
+            var scaleFromTorso = (0.86 * 600 * layout.ps) / (760 * s);
+
+            flyer.style.left = dockLeft + 'px';
+            flyer.style.top = dockTop + 'px';
+            flyer.style.opacity = '0';
+            heroView.appendChild(flyer);
+
+            // Gracefully slide existing rail items right to make room for A returning to slot 0
+            railEl.querySelectorAll('.packshot').forEach(function (elNode) {
+              elNode.style.pointerEvents = 'none';
+              activeSwapAnims.push(elNode.animate(
+                [{ opacity: 1, transform: 'translateX(0px)' }, { opacity: 0, transform: 'translateX(40px)' }],
+                { delay: 40, duration: 240, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' }
+              ));
+            });
+
+            activeSwapAnims.push(flyer.animate(
+              [
+                { transform: 'translate(' + (endCx - dockCx) + 'px, ' + (endCy - dockCy) + 'px) scale(' + scaleFromTorso + ')' },
+                { transform: 'translate(0px, 0px) scale(1)' }
+              ],
+              { delay: 40, duration: 760, easing: 'cubic-bezier(.22,.88,.28,1)', fill: 'forwards' }
+            ));
+            var rOpAnim = flyer.animate(
+              [
                 { opacity: 0, offset: 0 },
-                { opacity: 1, offset: 0.16 },
-                { opacity: 1, offset: 0.48 },
-                { opacity: 0.6, offset: 0.74 },
+                { opacity: 0.92, offset: 0.16 },
+                { opacity: 1, offset: 0.55 },
+                { opacity: 1, offset: 0.88 },
                 { opacity: 0, offset: 1 }
-              ];
-
-          var flyerOpAnim = flyer.animate(opacityKeys, {
-            delay: 50,
-            duration: 980,
-            easing: 'ease-in-out',
-            fill: 'forwards'
-          });
-          flyerOpAnim.onfinish = function () {
-            if (flyer.parentNode) flyer.parentNode.removeChild(flyer);
-          };
-
-          // New title & price roll into place
-          var enterOpts = { delay: 320, duration: 460, easing: 'cubic-bezier(.22,.61,.36,1)', fill: 'both' };
-          var nTitleAnim = newTitleSpan.animate(
-            [{ transform: 'translateY(' + enterY + ')' }, { transform: 'translateY(0%)' }],
-            enterOpts
-          );
-          var nPriceAnim = newPriceSpan.animate(
-            [{ transform: 'translateY(' + enterY + ')' }, { transform: 'translateY(0%)' }],
-            enterOpts
-          );
-
-          // Cross-dissolve wear plates smoothly (or keep base plate if new product wear plate pending)
-          var plateAnim = null;
-          if (imgT) {
-            plateAnim = imgT.animate([{ opacity: 0 }, { opacity: 1 }], {
-              delay: 380,
-              duration: 740,
-              easing: 'cubic-bezier(.45,0,.25,1)',
-              fill: 'both'
-            });
-          } else if (imgA) {
-            plateAnim = imgA.animate([{ opacity: 1 }, { opacity: 0 }], {
-              delay: 380,
-              duration: 500,
-              easing: 'cubic-bezier(.45,0,.25,1)',
-              fill: 'both'
-            });
+              ],
+              { delay: 40, duration: 820, easing: 'ease-in-out', fill: 'forwards' }
+            );
+            rOpAnim.onfinish = function () { if (flyer.parentNode) flyer.parentNode.removeChild(flyer); };
+            activeSwapAnims.push(rOpAnim);
           }
 
-          // Rebuild rail, update pagination & cart pill midpoint
-          window.setTimeout(function () {
+          // Smooth overlapping wear plate cross-dissolve (zero tee bleed, zero flash!)
+          if (imgT) {
+            activeSwapAnims.push(imgT.animate([{ opacity: 0 }, { opacity: 1 }], {
+              delay: direction === 1 ? 260 : 120,
+              duration: direction === 1 ? 660 : 620,
+              easing: 'cubic-bezier(.4,0,.2,1)',
+              fill: 'both'
+            }));
+          }
+          if (imgA) {
+            activeSwapAnims.push(imgA.animate([{ opacity: 1 }, { opacity: 0 }], {
+              delay: direction === 1 ? 620 : 420,
+              duration: 340,
+              easing: 'cubic-bezier(.4,0,.2,1)',
+              fill: 'forwards'
+            }));
+          }
+
+          // Rebuild rail & update cart pill / dashes mid-transition
+          activeSwapTimers.push(window.setTimeout(function () {
             rebuildRail(T, direction);
             updatePagination(T);
             updateHeroMeta(prodT);
 
             var pillParts = [pillThumb, pillMeta, pillPrice];
             var outs = pillParts.map(function (n) {
-              return n.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, easing: 'linear', fill: 'forwards' });
+              var a = n.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, easing: 'linear', fill: 'forwards' });
+              activeSwapAnims.push(a);
+              return a;
             });
-            window.setTimeout(function () {
+            activeSwapTimers.push(window.setTimeout(function () {
               updatePillContent(prodT);
               outs.forEach(function (a) { a.cancel(); });
               pillParts.forEach(function (n) {
-                n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: 'linear', fill: 'both' });
+                activeSwapAnims.push(n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: 'linear', fill: 'both' }));
               });
-            }, 150);
-          }, 560);
+            }, 140));
+          }, direction === 1 ? 520 : 460));
 
-          // Finalize swap at 1160ms — NO AUTOPLAY RESTART!
-          window.setTimeout(function () {
+          // Finalize cleanly — commit inline styles BEFORE canceling animations!
+          activeSwapTimers.push(window.setTimeout(function () {
             newTitleSpan.style.transform = 'translateY(0%)';
             newPriceSpan.style.transform = 'translateY(0%)';
-            nTitleAnim.cancel();
-            nPriceAnim.cancel();
-            if (plateAnim) plateAnim.cancel();
-
-            if (oldTitleSpan && oldTitleSpan.parentNode) oldTitleSpan.parentNode.removeChild(oldTitleSpan);
-            if (oldPriceSpan && oldPriceSpan.parentNode) oldPriceSpan.parentNode.removeChild(oldPriceSpan);
-            if (flyer.parentNode) flyer.parentNode.removeChild(flyer);
-            titleMask.style.minWidth = '';
-            priceMask.style.minWidth = '';
 
             Object.keys(wearImgMap).forEach(function (id) {
               var isTarget = id === prodT.id;
@@ -2656,6 +2708,16 @@
               wearImgMap[id].style.opacity = isTarget ? '1' : '0';
               wearImgMap[id].style.zIndex = isTarget ? '2' : '0';
             });
+            if (baseImgEl) {
+              baseImgEl.style.opacity = imgT ? '0' : '1';
+            }
+
+            if (oldTitleSpan && oldTitleSpan.parentNode) oldTitleSpan.parentNode.removeChild(oldTitleSpan);
+            if (oldPriceSpan && oldPriceSpan.parentNode) oldPriceSpan.parentNode.removeChild(oldPriceSpan);
+            titleMask.style.minWidth = '';
+            priceMask.style.minWidth = '';
+
+            clearSwapArtifacts();
 
             current = T;
             targetActive = T;
@@ -2668,7 +2730,7 @@
             } else {
               queued = null;
             }
-          }, 1160);
+          }, 1020));
         }
 
         function goToProduct(targetIdx, dir) {
@@ -3451,7 +3513,7 @@
 
         function renderAdminAuth(configured) {
           var errBox = el('div', { className: 'alert-box alert-error hidden', style: 'margin-bottom:14px;' });
-          var emailIn = el('input', { className: 'input', type: 'email', placeholder: 'admin@vestra.in', required: true });
+          var emailIn = el('input', { className: 'input', type: 'email', placeholder: 'admin@styletower.in', required: true });
           var passIn = el('input', {
             className: 'input',
             type: 'password',
@@ -3500,7 +3562,7 @@
           adminView.appendChild(
             el('div', { className: 'admin-auth-wrap' }, [
               el('div', { className: 'admin-auth-card' }, [
-                el('div', { style: 'font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:8px;', text: 'VESTRA MANAGEMENT' }),
+                el('div', { style: 'font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:8px;', text: 'STYLE TOWER MANAGEMENT' }),
                 el('h1', { style: 'margin:0 0 8px;font-size:26px;font-weight:500;', text: configured ? 'Admin Sign In' : 'First-Run Admin Setup' }),
                 el('p', {
                   style: 'font-size:13.5px;color:var(--muted);margin:0 0 22px;line-height:1.5;',
@@ -3522,7 +3584,7 @@
             el('div', { style: 'display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:24px;' }, [
               el('div', null, [
                 el('h1', { style: 'margin:0;font-size:28px;font-weight:500;', text: 'Dashboard Overview' }),
-                el('p', { style: 'margin:4px 0 0;color:var(--muted);font-size:13.5px;', text: 'Live inventory and processing status for your VESTRA storefront.' })
+                el('p', { style: 'margin:4px 0 0;color:var(--muted);font-size:13.5px;', text: 'Live inventory and processing status for your Style Tower storefront.' })
               ]),
               el('button', {
                 className: 'btn btn-primary',

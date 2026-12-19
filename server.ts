@@ -15,6 +15,7 @@ const __dirname = path.dirname(__filename);
 const PORT = Number(process.env.PORT || 3000);
 const DATA_DIR = path.resolve(__dirname, 'data');
 const UPLOADS_DIR = path.resolve(DATA_DIR, 'uploads');
+const PLATES_DIR = path.resolve(DATA_DIR, 'plates');
 const STORE_PATH = path.resolve(DATA_DIR, 'store.json');
 const AUTH_PATH = path.resolve(DATA_DIR, 'auth.json');
 const DIST_DIR = path.resolve(__dirname, 'dist');
@@ -23,6 +24,13 @@ const SESSION_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toSt
 const TOKEN_TTL_MS = 12 * 60 * 60 * 1000;
 const MAX_UPLOAD_BYTES = 8 * 1024 * 1024;
 const ALLOWED_MEDIA_RE = /^[a-f0-9-]{8,64}\.(png|jpg|jpeg|webp)$/i;
+const ALLOWED_PLATES = new Set([
+  'base.webp',
+  'alpine-puffer.webp',
+  'ridge-fleece.webp',
+  'drift-shell.webp',
+  'harbor-parka.webp'
+]);
 
 const CF_PREFIX = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/';
 const BASE_MODEL_FILE = 'hf_20261115_071307_1d0f42d5-b05f-4e21-bf76-f52fb4b12bb5.png';
@@ -178,7 +186,7 @@ function createSeedStore(): StoreData {
         originalImageUrl: higgsProxy(SHEET_FILE, 2048),
         packshotUrl: higgsProxy(SHEET_FILE, 2048),
         packshotCrop: { x: 134, y: 79, w: 760, h: 863 },
-        wearPlateUrl: higgsProxy('hf_20261115_071402_80cf9c12-dd74-45cf-a639-1f8580543ff3.png', 2048),
+        wearPlateUrl: '/api/plates/alpine-puffer.webp',
         tryOnStatus: 'ready',
         bgRemovalStatus: 'ready',
         createdAt: now,
@@ -205,7 +213,7 @@ function createSeedStore(): StoreData {
         originalImageUrl: higgsProxy(SHEET_FILE, 2048),
         packshotUrl: higgsProxy(SHEET_FILE, 2048),
         packshotCrop: { x: 1138, y: 79, w: 790, h: 863 },
-        wearPlateUrl: higgsProxy('hf_20261115_071402_63307d14-96fd-4b18-bae5-034018df0692.png', 2048),
+        wearPlateUrl: '/api/plates/ridge-fleece.webp',
         tryOnStatus: 'ready',
         bgRemovalStatus: 'ready',
         createdAt: now,
@@ -232,7 +240,7 @@ function createSeedStore(): StoreData {
         originalImageUrl: higgsProxy(SHEET_FILE, 2048),
         packshotUrl: higgsProxy(SHEET_FILE, 2048),
         packshotCrop: { x: 137, y: 1024, w: 748, h: 901 },
-        wearPlateUrl: higgsProxy('hf_20261115_071402_01ef6ea1-a2e6-4d0d-83ce-cbae31202ccc.png', 2048),
+        wearPlateUrl: '/api/plates/drift-shell.webp',
         tryOnStatus: 'ready',
         bgRemovalStatus: 'ready',
         createdAt: now,
@@ -259,7 +267,7 @@ function createSeedStore(): StoreData {
         originalImageUrl: higgsProxy(SHEET_FILE, 2048),
         packshotUrl: higgsProxy(SHEET_FILE, 2048),
         packshotCrop: { x: 1146, y: 1011, w: 776, h: 966 },
-        wearPlateUrl: higgsProxy('hf_20261115_071400_47a4d43c-8f7c-4f0a-b860-1dc753202b92.png', 2048),
+        wearPlateUrl: '/api/plates/harbor-parka.webp',
         tryOnStatus: 'ready',
         bgRemovalStatus: 'ready',
         createdAt: now,
@@ -272,7 +280,7 @@ function createSeedStore(): StoreData {
       {
         id: crypto.randomUUID(),
         type: 'upload',
-        message: 'Initial VESTRA 4-piece outerwear collection seeded',
+        message: 'Initial Style Tower 4-piece outerwear collection seeded',
         timestamp: now
       }
     ]
@@ -292,6 +300,21 @@ function readStore(): StoreData {
     if (!Array.isArray(parsed.products)) parsed.products = [];
     if (!Array.isArray(parsed.orders)) parsed.orders = [];
     if (!Array.isArray(parsed.activity)) parsed.activity = [];
+    // Upgrade legacy Higgsfield opaque plates for the 4 core products to transparent cutouts
+    let migrated = false;
+    const plateMap: Record<string, string> = {
+      'alpine-puffer': '/api/plates/alpine-puffer.webp',
+      'ridge-fleece': '/api/plates/ridge-fleece.webp',
+      'drift-shell': '/api/plates/drift-shell.webp',
+      'harbor-parka': '/api/plates/harbor-parka.webp'
+    };
+    for (const p of parsed.products) {
+      if (plateMap[p.id] && p.wearPlateUrl && p.wearPlateUrl.includes('images.higgs.ai')) {
+        p.wearPlateUrl = plateMap[p.id];
+        migrated = true;
+      }
+    }
+    if (migrated) writeStore(parsed);
     return parsed;
   } catch {
     const seed = createSeedStore();
@@ -411,6 +434,10 @@ function sanitizeImageUrl(url: unknown): string {
   if (typeof url !== 'string') return '';
   const trimmed = url.trim();
   if (!trimmed) return '';
+  if (trimmed.startsWith('/api/plates/')) {
+    const plateFile = trimmed.slice('/api/plates/'.length);
+    return ALLOWED_PLATES.has(plateFile) ? trimmed : '';
+  }
   if (trimmed.startsWith('/api/media/')) {
     const filename = trimmed.slice('/api/media/'.length);
     return ALLOWED_MEDIA_RE.test(filename) ? trimmed : '';
@@ -636,6 +663,22 @@ async function startServer(): Promise<void> {
     res.sendFile(resolved);
   });
 
+  // Serve allowlisted transparent background-removed model plates
+  app.get('/api/plates/:filename', (req: Request, res: Response) => {
+    const filename = String(req.params.filename || '');
+    if (!ALLOWED_PLATES.has(filename)) {
+      res.status(404).json({ error: 'Plate not found' });
+      return;
+    }
+    const resolved = path.resolve(PLATES_DIR, filename);
+    if (!resolved.startsWith(PLATES_DIR + path.sep) || !fs.existsSync(resolved)) {
+      res.status(404).json({ error: 'Plate not found' });
+      return;
+    }
+    res.setHeader('Cache-Control', 'public, max-age=86400');
+    res.sendFile(resolved);
+  });
+
   // Public catalogue endpoint (excludes Drafts)
   app.get('/api/products', (_req: Request, res: Response) => {
     const store = readStore();
@@ -643,8 +686,8 @@ async function startServer(): Promise<void> {
       .filter((p) => p.status !== 'Draft')
       .sort((a, b) => a.sortOrder - b.sortOrder);
     res.json({
-      baseModelUrl: higgsProxy(BASE_MODEL_FILE, 2048),
-      baseModelUrlMobile: higgsProxy(BASE_MODEL_FILE, 1280),
+      baseModelUrl: '/api/plates/base.webp',
+      baseModelUrlMobile: '/api/plates/base.webp',
       sheetUrl: higgsProxy(SHEET_FILE, 2048),
       sheetUrlMobile: higgsProxy(SHEET_FILE, 1024),
       products: publicProducts
@@ -1211,11 +1254,11 @@ async function startServer(): Promise<void> {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`VESTRA server running on http://0.0.0.0:${PORT}`);
+    console.log(`Style Tower server running on http://0.0.0.0:${PORT}`);
   });
 }
 
 startServer().catch((err) => {
-  console.error('Failed to start VESTRA server:', err);
+  console.error('Failed to start Style Tower server:', err);
   process.exit(1);
 });
