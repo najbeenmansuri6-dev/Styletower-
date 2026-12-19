@@ -1323,24 +1323,216 @@
         box-shadow: 0 10px 28px rgba(29, 21, 40, 0.2);
       }
 
-      /* ===================== ADMIN DASHBOARD (/admin) ===================== */
-      .admin-auth-wrap {
+      /* ===================== LOGIN & ACCOUNT (/login) ===================== */
+      .admin-auth-wrap,
+      .auth-wrap {
         min-height: 100vh;
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 84px 20px 40px;
+        padding: 88px 20px 48px;
       }
 
-      .admin-auth-card {
+      .admin-auth-card,
+      .auth-card {
         width: 100%;
-        max-width: 440px;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 20px;
+        max-width: 460px;
+        background: rgba(255, 255, 255, 0.90);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid rgba(106, 72, 181, 0.14);
+        border-radius: 22px;
         padding: 36px 32px;
-        box-shadow: var(--shadow-soft);
+        box-shadow: 0 22px 60px rgba(71, 45, 118, 0.11), 0 2px 8px rgba(29, 21, 40, 0.04);
       }
+
+      .auth-tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+        background: rgba(106, 72, 181, 0.07);
+        padding: 5px;
+        border-radius: 12px;
+        margin-bottom: 22px;
+      }
+
+      .auth-tab {
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 500;
+        padding: 9px 12px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .auth-tab:hover {
+        color: var(--ink);
+      }
+
+      .auth-tab.active {
+        background: var(--white);
+        color: var(--ink);
+        box-shadow: 0 2px 8px rgba(71, 45, 118, 0.10);
+      }
+
+      .auth-password-wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+
+      .auth-password-wrap .input {
+        width: 100%;
+        padding-right: 44px;
+      }
+
+      .auth-eye-btn {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 30px;
+        height: 30px;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 6px;
+        transition: color 0.18s ease, background 0.18s ease;
+      }
+
+      .auth-eye-btn:hover {
+        color: var(--accent);
+        background: var(--accent-soft);
+      }
+
+      .auth-divider {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 18px 0;
+        color: var(--muted);
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .auth-divider::before,
+      .auth-divider::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+      }
+
+      .btn-google {
+        width: 100%;
+        background: var(--white);
+        border: 1px solid var(--border-strong);
+        color: var(--ink);
+        padding: 11px 16px;
+        border-radius: 8px;
+        font-size: 13.5px;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        cursor: pointer;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+      }
+
+      .btn-google:hover {
+        border-color: var(--accent);
+        box-shadow: 0 4px 14px rgba(106, 72, 181, 0.10);
+      }
+
+      .auth-row-between {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 12.5px;
+      }
+
+      .auth-text-btn {
+        background: none;
+        border: 0;
+        padding: 0;
+        color: var(--accent);
+        font-size: 12.5px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: color 0.18s ease;
+      }
+
+      .auth-text-btn:hover {
+        color: var(--ink);
+        text-decoration: underline;
+      }
+
+      .auth-footer {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-top: 22px;
+        padding-top: 18px;
+        border-top: 1px solid var(--border);
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+
+      .auth-role-note {
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.5;
+        background: rgba(106, 72, 181, 0.05);
+        border: 1px dashed rgba(106, 72, 181, 0.22);
+        border-radius: 10px;
+        padding: 10px 12px;
+        margin-top: 16px;
+      }
+
+      .auth-phone-row {
+        display: grid;
+        grid-template-columns: 72px 1fr;
+        gap: 8px;
+      }
+
+      .auth-phone-code {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--border-strong);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.72);
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--muted);
+      }
+
+      .auth-signed-badge {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #7C52D6 0%, #442384 100%);
+        color: #FFFFFF;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 14px;
+        box-shadow: 0 10px 24px rgba(106, 72, 181, 0.25);
+      }
+
+      /* ===================== ADMIN DASHBOARD (/admin) ===================== */
 
       .admin-shell {
         min-height: 100vh;
@@ -1600,6 +1792,12 @@
         border: 1px solid rgba(36, 106, 79, 0.22);
       }
 
+      .alert-info {
+        background: var(--accent-soft);
+        color: #462A8A;
+        border: 1px solid rgba(106, 72, 181, 0.22);
+      }
+
       /* Mobile Responsive (< 820px) */
       @media (max-width: 819px) {
         :root {
@@ -1821,7 +2019,7 @@
       </button>
 
       <div class="nav-right">
-        <button class="nav-icon-btn" type="button" id="navAdminBtn" aria-label="Admin Dashboard" title="Admin Dashboard">
+        <button class="nav-icon-btn" type="button" id="navAdminBtn" aria-label="Account & Sign In" title="Account / Sign In">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="8" r="4" />
             <path d="M4.5 20.5 c1.2-3.8 4-5.5 7.5-5.5 s6.3 1.7 7.5 5.5 z" />
@@ -1840,7 +2038,7 @@
 
     <!-- HERO VIEW (/) -->
     <main class="hero" id="heroView" aria-label="Style Tower outerwear virtual try-on hero">
-      <div class="tryon-pending-note hidden" id="tryOnPendingNote">Model wear plate pending AI processing in Admin</div>
+      <div class="tryon-pending-note hidden" id="tryOnPendingNote">Model wear plate coming soon</div>
       <div class="plates" id="plates" aria-hidden="true"></div>
       <div class="rail" id="rail" aria-label="Upcoming outerwear"></div>
 
@@ -1925,6 +2123,9 @@
 
       <div class="product-grid" id="collectionGrid"></div>
     </section>
+
+    <!-- LOGIN / ACCOUNT VIEW (/login) -->
+    <section class="hidden" id="loginView" aria-label="Style Tower Sign In"></section>
 
     <!-- ADMIN VIEW (/admin) -->
     <section class="hidden" id="adminView" aria-label="Style Tower Admin Dashboard"></section>
@@ -2102,7 +2303,9 @@
         // DOM references
         var heroView = document.getElementById('heroView');
         var collectionView = document.getElementById('collectionView');
+        var loginView = document.getElementById('loginView');
         var adminView = document.getElementById('adminView');
+        var loginMode = 'signin';
         var navCollectionsBtn = document.getElementById('navCollectionsBtn');
         var navHomeBtn = document.getElementById('navHomeBtn');
         var navAdminBtn = document.getElementById('navAdminBtn');
@@ -3413,7 +3616,7 @@
           if (res.status === 401) {
             adminToken = '';
             adminEmail = '';
-            renderAdminView();
+            navigate('/login');
             throw new Error('Session expired. Please sign in again.');
           }
           return res;
@@ -3498,7 +3701,8 @@
                 adminToken = '';
                 adminEmail = '';
                 adminDashboard = null;
-                renderAdminView();
+                showToast('Signed out');
+                navigate('/login');
               }
             })
           ]);
@@ -3511,69 +3715,458 @@
           adminView.appendChild(el('div', { className: 'admin-shell' }, [sidebar, main]));
         }
 
-        function renderAdminAuth(configured) {
-          var errBox = el('div', { className: 'alert-box alert-error hidden', style: 'margin-bottom:14px;' });
-          var emailIn = el('input', { className: 'input', type: 'email', placeholder: 'admin@styletower.in', required: true });
-          var passIn = el('input', {
-            className: 'input',
-            type: 'password',
-            placeholder: configured ? 'Enter password' : 'Minimum 8 characters',
-            required: true
+        // =================== UNIFIED LOGIN PAGE (/login) ===================
+        function createGoogleIconSvg() {
+          var ns = 'http://www.w3.org/2000/svg';
+          var svg = document.createElementNS(ns, 'svg');
+          svg.setAttribute('width', '18');
+          svg.setAttribute('height', '18');
+          svg.setAttribute('viewBox', '0 0 24 24');
+          svg.setAttribute('aria-hidden', 'true');
+          var paths = [
+            { fill: '#4285F4', d: 'M23.52 12.27c0-.85-.08-1.68-.22-2.48H12v4.69h6.46a5.52 5.52 0 0 1-2.4 3.62v3.01h3.88c2.27-2.09 3.58-5.17 3.58-8.84z' },
+            { fill: '#34A853', d: 'M12 24c3.24 0 5.95-1.07 7.94-2.9l-3.88-3.01c-1.08.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.95H1.27v3.1A12 12 0 0 0 12 24z' },
+            { fill: '#FBBC05', d: 'M5.28 14.29a7.21 7.21 0 0 1 0-4.58v-3.1H1.27a12 12 0 0 0 0 10.78l4.01-3.1z' },
+            { fill: '#EA4335', d: 'M12 4.76c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.27 6.61l4.01 3.1c.95-2.84 3.6-4.95 6.72-4.95z' }
+          ];
+          paths.forEach(function (spec) {
+            var p = document.createElementNS(ns, 'path');
+            p.setAttribute('fill', spec.fill);
+            p.setAttribute('d', spec.d);
+            svg.appendChild(p);
           });
-          var btn = el('button', {
-            className: 'btn btn-primary',
-            type: 'submit',
-            style: 'width:100%;padding:12px;',
-            text: configured ? 'Sign In to Admin' : 'Create Admin Account'
-          });
+          return svg;
+        }
 
-          var form = el('form', {
-            style: 'display:flex;flex-direction:column;gap:14px;',
-            onSubmit: async function (e) {
-              e.preventDefault();
-              errBox.classList.add('hidden');
-              btn.disabled = true;
-              try {
-                var endpoint = configured ? '/api/admin/login' : '/api/admin/bootstrap';
-                var res = await fetch(endpoint, {
-                  method: 'POST',
-                  headers: { 'Content-Type': 'application/json' },
-                  body: JSON.stringify({ email: emailIn.value, password: passIn.value })
-                });
-                var data = await res.json();
-                if (!res.ok) throw new Error(data.error || 'Authentication failed.');
-                adminToken = data.token;
-                adminEmail = data.email;
-                showToast(configured ? 'Signed in to Admin' : 'Admin account created');
-                renderAdminView();
-              } catch (err) {
-                errBox.textContent = err.message;
-                errBox.classList.remove('hidden');
-                btn.disabled = false;
+        function createEyeIconSvg(hidden) {
+          var ns = 'http://www.w3.org/2000/svg';
+          var svg = document.createElementNS(ns, 'svg');
+          svg.setAttribute('width', '17');
+          svg.setAttribute('height', '17');
+          svg.setAttribute('viewBox', '0 0 24 24');
+          svg.setAttribute('fill', 'none');
+          svg.setAttribute('stroke', 'currentColor');
+          svg.setAttribute('stroke-width', '1.7');
+          svg.setAttribute('stroke-linecap', 'round');
+          svg.setAttribute('stroke-linejoin', 'round');
+          svg.setAttribute('aria-hidden', 'true');
+          var parts = hidden
+            ? [
+                { tag: 'path', d: 'M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a21.8 21.8 0 0 1 5.06-5.94' },
+                { tag: 'path', d: 'M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a21.8 21.8 0 0 1-2.16 3.19' },
+                { tag: 'line', x1: '1', y1: '1', x2: '23', y2: '23' }
+              ]
+            : [
+                { tag: 'path', d: 'M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z' },
+                { tag: 'circle', cx: '12', cy: '12', r: '3' }
+              ];
+          parts.forEach(function (spec) {
+            var node = document.createElementNS(ns, spec.tag);
+            Object.keys(spec).forEach(function (k) {
+              if (k !== 'tag') node.setAttribute(k, spec[k]);
+            });
+            svg.appendChild(node);
+          });
+          return svg;
+        }
+
+        function createPasswordField(inputAttrs) {
+          var input = el('input', Object.assign({ className: 'input', type: 'password' }, inputAttrs));
+          var eyeBtn = el('button', {
+            type: 'button',
+            className: 'auth-eye-btn',
+            'aria-label': 'Show password'
+          }, [createEyeIconSvg(false)]);
+          var revealed = false;
+          eyeBtn.addEventListener('click', function () {
+            revealed = !revealed;
+            input.type = revealed ? 'text' : 'password';
+            eyeBtn.setAttribute('aria-label', revealed ? 'Hide password' : 'Show password');
+            eyeBtn.innerHTML = '';
+            eyeBtn.appendChild(createEyeIconSvg(revealed));
+          });
+          return {
+            input: input,
+            node: el('div', { className: 'auth-password-wrap' }, [input, eyeBtn])
+          };
+        }
+
+        async function renderLoginView(fromAdminRoute) {
+          loginView.innerHTML = '';
+
+          var status = { configured: false };
+          try {
+            status = await loadAdminStatus();
+          } catch (e) {
+            status = { configured: adminConfigured };
+          }
+
+          var card = el('div', { className: 'auth-card' });
+
+          // Already signed in as admin
+          if (adminToken) {
+            var iconWrap = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            iconWrap.setAttribute('width', '22');
+            iconWrap.setAttribute('height', '22');
+            iconWrap.setAttribute('viewBox', '0 0 24 24');
+            iconWrap.setAttribute('fill', 'none');
+            iconWrap.setAttribute('stroke', 'currentColor');
+            iconWrap.setAttribute('stroke-width', '1.8');
+            iconWrap.setAttribute('stroke-linecap', 'round');
+            iconWrap.setAttribute('stroke-linejoin', 'round');
+            var shield = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            shield.setAttribute('d', 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z');
+            var check = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            check.setAttribute('d', 'M9 12l2 2 4-4');
+            iconWrap.appendChild(shield);
+            iconWrap.appendChild(check);
+
+            card.appendChild(el('div', { className: 'auth-signed-badge' }, [iconWrap]));
+            card.appendChild(el('div', {
+              style: 'font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:6px;',
+              text: 'Signed In as Admin'
+            }));
+            card.appendChild(el('h1', { style: 'margin:0 0 8px;font-size:26px;font-weight:500;', text: 'Admin Session Active' }));
+            card.appendChild(el('p', {
+              style: 'font-size:13.5px;color:var(--muted);margin:0 0 22px;line-height:1.55;',
+              text: 'You are currently authenticated as ' + (adminEmail || 'Administrator') + '.'
+            }));
+            card.appendChild(el('div', { style: 'display:flex;flex-direction:column;gap:10px;' }, [
+              el('button', {
+                type: 'button',
+                className: 'btn btn-primary',
+                style: 'width:100%;padding:12px;',
+                text: 'Open Admin Panel',
+                onClick: function () { navigate('/admin'); }
+              }),
+              el('button', {
+                type: 'button',
+                className: 'btn btn-outline',
+                style: 'width:100%;padding:12px;',
+                text: 'Sign Out',
+                onClick: async function () {
+                  await fetch('/api/admin/logout', {
+                    method: 'POST',
+                    headers: { Authorization: 'Bearer ' + adminToken }
+                  }).catch(function () {});
+                  adminToken = '';
+                  adminEmail = '';
+                  adminDashboard = null;
+                  showToast('Signed out');
+                  renderLoginView(false);
+                }
+              })
+            ]));
+            card.appendChild(el('div', { className: 'auth-footer' }, [
+              el('button', { type: 'button', className: 'auth-text-btn', text: 'Back to Store', onClick: function () { navigate('/'); } })
+            ]));
+            loginView.appendChild(el('div', { className: 'auth-wrap' }, [card]));
+            return;
+          }
+
+          var noticeBox = el('div', { className: 'alert-box hidden', style: 'margin-bottom:14px;' });
+          function showNotice(kind, message) {
+            noticeBox.className = 'alert-box alert-' + kind;
+            noticeBox.textContent = message;
+          }
+          function clearNotice() {
+            noticeBox.className = 'alert-box hidden';
+            noticeBox.textContent = '';
+          }
+
+          if (loginMode === 'setup' && status.configured) {
+            loginMode = 'signin';
+            if (window.location.search) window.history.replaceState({}, '', '/login');
+          }
+
+          var headingText = 'Welcome Back';
+          var subtitleText = 'Sign in with your email ID and password, or continue with Google.';
+          var eyebrowText = 'STYLE TOWER ACCOUNT';
+
+          if (loginMode === 'signup') {
+            headingText = 'Create Account';
+            subtitleText = 'Customer signup UI is ready — database connection can be linked whenever you are ready.';
+          } else if (loginMode === 'setup') {
+            eyebrowText = 'STYLE TOWER MANAGEMENT';
+            headingText = 'Initial Admin Setup';
+            subtitleText = 'Create your first administrator login below. Once saved on the server, this setup locks automatically.';
+          }
+
+          card.appendChild(el('div', {
+            style: 'font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:8px;',
+            text: eyebrowText
+          }));
+          card.appendChild(el('h1', { style: 'margin:0 0 8px;font-size:27px;font-weight:500;letter-spacing:-0.01em;', text: headingText }));
+          card.appendChild(el('p', {
+            style: 'font-size:13.5px;color:var(--muted);margin:0 0 22px;line-height:1.55;',
+            text: subtitleText
+          }));
+
+          // Mode tabs (Sign In / Create Account)
+          if (loginMode !== 'setup') {
+            card.appendChild(el('div', { className: 'auth-tabs', role: 'tablist' }, [
+              el('button', {
+                type: 'button',
+                role: 'tab',
+                className: 'auth-tab' + (loginMode === 'signin' ? ' active' : ''),
+                text: 'Sign In',
+                onClick: function () { loginMode = 'signin'; renderLoginView(false); }
+              }),
+              el('button', {
+                type: 'button',
+                role: 'tab',
+                className: 'auth-tab' + (loginMode === 'signup' ? ' active' : ''),
+                text: 'Create Account',
+                onClick: function () { loginMode = 'signup'; renderLoginView(false); }
+              })
+            ]));
+          }
+
+          if (loginMode === 'signin') {
+            var emailIn = el('input', {
+              className: 'input',
+              type: 'text',
+              inputmode: 'email',
+              autocomplete: 'username',
+              placeholder: 'you@example.com',
+              required: true
+            });
+            var pw = createPasswordField({
+              placeholder: 'Enter your password',
+              autocomplete: 'current-password',
+              required: true
+            });
+            var submitBtn = el('button', {
+              className: 'btn btn-primary',
+              type: 'submit',
+              style: 'width:100%;padding:12.5px;font-size:13.5px;',
+              text: 'Sign In'
+            });
+
+            var signInForm = el('form', {
+              style: 'display:flex;flex-direction:column;gap:14px;',
+              onSubmit: async function (e) {
+                e.preventDefault();
+                clearNotice();
+                var emailVal = emailIn.value.trim();
+                var passVal = pw.input.value;
+                if (!emailVal || !passVal) {
+                  showNotice('error', 'Please enter both your email ID and password.');
+                  return;
+                }
+
+                submitBtn.disabled = true;
+                try {
+                  var latestStatus = await loadAdminStatus();
+                  if (latestStatus.configured) {
+                    var res = await fetch('/api/admin/login', {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify({ email: emailVal, password: passVal })
+                    });
+                    var data = await res.json().catch(function () { return {}; });
+                    if (res.ok && data.token) {
+                      adminToken = data.token;
+                      adminEmail = data.email;
+                      showToast('Signed in successfully');
+                      navigate('/admin');
+                      return;
+                    }
+                  }
+                  showNotice(
+                    'info',
+                    'Customer accounts will be available once the database is connected. Please try again later.'
+                  );
+                } catch (err) {
+                  showNotice('error', 'Could not reach the server. Please try again.');
+                } finally {
+                  submitBtn.disabled = false;
+                }
               }
-            }
-          }, [
-            errBox,
-            el('div', { className: 'form-field' }, [el('label', { text: 'Admin Email' }), emailIn]),
-            el('div', { className: 'form-field' }, [el('label', { text: 'Password' }), passIn]),
-            btn
-          ]);
+            }, [
+              noticeBox,
+              el('div', { className: 'form-field' }, [
+                el('label', { text: 'Email ID' }),
+                emailIn
+              ]),
+              el('div', { className: 'form-field' }, [
+                el('div', { className: 'auth-row-between' }, [
+                  el('label', { text: 'Password / PIN' }),
+                  el('button', {
+                    type: 'button',
+                    className: 'auth-text-btn',
+                    text: 'Forgot password?',
+                    onClick: function () {
+                      showNotice('info', 'Password reset will be enabled once the customer database is connected.');
+                    }
+                  })
+                ]),
+                pw.node
+              ]),
+              submitBtn
+            ]);
 
-          adminView.appendChild(
-            el('div', { className: 'admin-auth-wrap' }, [
-              el('div', { className: 'admin-auth-card' }, [
-                el('div', { style: 'font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:8px;', text: 'STYLE TOWER MANAGEMENT' }),
-                el('h1', { style: 'margin:0 0 8px;font-size:26px;font-weight:500;', text: configured ? 'Admin Sign In' : 'First-Run Admin Setup' }),
-                el('p', {
-                  style: 'font-size:13.5px;color:var(--muted);margin:0 0 22px;line-height:1.5;',
-                  text: configured
-                    ? 'Sign in to manage products, INR pricing, inventory, background removal, and virtual try-on generation.'
-                    : 'No admin account has been configured yet. Create your first admin login below (stored as a salted scrypt hash on the server). This form locks permanently once claimed.'
-                }),
-                form
-              ])
-            ])
-          );
+            card.appendChild(signInForm);
+
+            card.appendChild(el('div', { className: 'auth-divider', text: 'OR' }));
+            card.appendChild(el('button', {
+              type: 'button',
+              className: 'btn-google',
+              onClick: function () {
+                showNotice('info', 'Google Sign-In is ready on this page and will activate once authentication and the database are connected.');
+              }
+            }, [createGoogleIconSvg(), document.createTextNode('Continue with Google')]));
+          } else if (loginMode === 'signup') {
+            var nameIn = el('input', {
+              className: 'input',
+              type: 'text',
+              autocomplete: 'name',
+              placeholder: 'Your full name',
+              required: true
+            });
+            var regEmailIn = el('input', {
+              className: 'input',
+              type: 'email',
+              autocomplete: 'email',
+              placeholder: 'you@example.com',
+              required: true
+            });
+            var phoneIn = el('input', {
+              className: 'input',
+              type: 'tel',
+              inputmode: 'numeric',
+              autocomplete: 'tel-national',
+              placeholder: '98765 43210'
+            });
+            var regPw = createPasswordField({
+              placeholder: 'Create a password or PIN',
+              autocomplete: 'new-password',
+              required: true
+            });
+
+            var signUpForm = el('form', {
+              style: 'display:flex;flex-direction:column;gap:14px;',
+              onSubmit: function (e) {
+                e.preventDefault();
+                showNotice('info', 'Account registration UI is ready. Customer details are not saved yet because the database is not connected.');
+              }
+            }, [
+              noticeBox,
+              el('div', { className: 'form-field' }, [el('label', { text: 'Full Name' }), nameIn]),
+              el('div', { className: 'form-field' }, [el('label', { text: 'Email ID' }), regEmailIn]),
+              el('div', { className: 'form-field' }, [
+                el('label', { text: 'Mobile Number (Optional)' }),
+                el('div', { className: 'auth-phone-row' }, [
+                  el('div', { className: 'auth-phone-code', text: '+91' }),
+                  phoneIn
+                ])
+              ]),
+              el('div', { className: 'form-field' }, [el('label', { text: 'Password / PIN' }), regPw.node]),
+              el('button', {
+                className: 'btn btn-primary',
+                type: 'submit',
+                style: 'width:100%;padding:12.5px;font-size:13.5px;',
+                text: 'Create Account'
+              })
+            ]);
+
+            card.appendChild(signUpForm);
+            card.appendChild(el('div', { className: 'auth-divider', text: 'OR' }));
+            card.appendChild(el('button', {
+              type: 'button',
+              className: 'btn-google',
+              onClick: function () {
+                showNotice('info', 'Google Sign-In is ready on this page and will activate once authentication and the database are connected.');
+              }
+            }, [createGoogleIconSvg(), document.createTextNode('Sign up with Google')]));
+          } else {
+            // First-run admin setup
+            var setupEmailIn = el('input', {
+              className: 'input',
+              type: 'email',
+              autocomplete: 'username',
+              placeholder: 'admin@styletower.in',
+              required: true
+            });
+            var setupPw = createPasswordField({
+              placeholder: 'Minimum 8 characters',
+              autocomplete: 'new-password',
+              required: true
+            });
+            var setupBtn = el('button', {
+              className: 'btn btn-primary',
+              type: 'submit',
+              style: 'width:100%;padding:12.5px;font-size:13.5px;',
+              text: 'Create Admin Account & Open Panel'
+            });
+
+            var setupForm = el('form', {
+              style: 'display:flex;flex-direction:column;gap:14px;',
+              onSubmit: async function (e) {
+                e.preventDefault();
+                clearNotice();
+                setupBtn.disabled = true;
+                try {
+                  var res = await fetch('/api/admin/bootstrap', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: setupEmailIn.value.trim(), password: setupPw.input.value })
+                  });
+                  var data = await res.json().catch(function () { return {}; });
+                  if (!res.ok) throw new Error(data.error || 'Could not create admin account.');
+                  adminToken = data.token;
+                  adminEmail = data.email;
+                  loginMode = 'signin';
+                  showToast('Admin account created — opening Admin Panel');
+                  navigate('/admin');
+                } catch (err) {
+                  showNotice('error', err.message);
+                  setupBtn.disabled = false;
+                }
+              }
+            }, [
+              noticeBox,
+              el('div', { className: 'form-field' }, [el('label', { text: 'Admin Email ID' }), setupEmailIn]),
+              el('div', { className: 'form-field' }, [el('label', { text: 'Admin Password' }), setupPw.node]),
+              setupBtn
+            ]);
+            card.appendChild(setupForm);
+          }
+
+          var footerChildren = [];
+          if (loginMode === 'setup') {
+            footerChildren.push(el('button', {
+              type: 'button',
+              className: 'auth-text-btn',
+              text: 'Back to Sign In',
+              onClick: function () {
+                loginMode = 'signin';
+                if (window.location.search) window.history.replaceState({}, '', '/login');
+                renderLoginView(false);
+              }
+            }));
+          }
+          footerChildren.push(el('button', {
+            type: 'button',
+            className: 'auth-text-btn',
+            style: 'color:var(--muted);',
+            text: 'Back to Store',
+            onClick: function () { navigate('/'); }
+          }));
+          card.appendChild(el('div', { className: 'auth-footer' }, footerChildren));
+
+          loginView.appendChild(el('div', { className: 'auth-wrap' }, [card]));
+        }
+
+        function renderAdminAuth() {
+          loginMode = 'signin';
+          if (window.location.pathname !== '/login') {
+            window.history.replaceState({}, '', '/login');
+          }
+          currentRoute = '/login';
+          adminView.classList.add('hidden');
+          loginView.classList.remove('hidden');
+          renderLoginView(false);
         }
 
         function renderAdminOverview(container) {
@@ -4321,13 +4914,20 @@
           host.appendChild(overlay);
         }
 
-        // =================== SPA ROUTING (/, /collection, /admin) ===================
+        // =================== SPA ROUTING (/, /collection, /login, /admin) ===================
         function applyRoute(path, selectProductId) {
-          var normalized = path === '/collection' || path === '/admin' ? path : '/';
+          var normalized = path === '/collection' || path === '/login' || path === '/admin' ? path : '/';
+          if (normalized === '/admin' && !adminToken) {
+            normalized = '/login';
+            if (window.location.pathname !== '/login') {
+              window.history.replaceState({}, '', '/login');
+            }
+          }
           currentRoute = normalized;
 
           heroView.classList.toggle('hidden', normalized !== '/');
           collectionView.classList.toggle('hidden', normalized !== '/collection');
+          loginView.classList.toggle('hidden', normalized !== '/login');
           adminView.classList.toggle('hidden', normalized !== '/admin');
           document.body.classList.toggle('lock-scroll', normalized === '/');
           navCollectionsBtn.classList.toggle('active', normalized === '/collection');
@@ -4346,6 +4946,12 @@
             });
           } else if (normalized === '/collection') {
             renderCollection();
+            window.scrollTo(0, 0);
+          } else if (normalized === '/login') {
+            var wantSetup = window.location.search.indexOf('setup=1') !== -1;
+            if (wantSetup) loginMode = 'setup';
+            else if (loginMode === 'setup') loginMode = 'signin';
+            renderLoginView(false);
             window.scrollTo(0, 0);
           } else if (normalized === '/admin') {
             renderAdminView();
@@ -4366,7 +4972,7 @@
 
         navHomeBtn.addEventListener('click', function () { navigate('/'); });
         navCollectionsBtn.addEventListener('click', function () { navigate('/collection'); });
-        navAdminBtn.addEventListener('click', function () { navigate('/admin'); });
+        navAdminBtn.addEventListener('click', function () { navigate(adminToken ? '/admin' : '/login'); });
         navBagBtn.addEventListener('click', function () { renderCartDrawer(false); });
 
         // Hero buttons
