@@ -1,0 +1,177 @@
+{
+  "products": [
+    {
+      "id": "alpine-puffer",
+      "sku": "VST-AP-001",
+      "name": "Alpine Puffer",
+      "pillName": "Alpine Puffer Jacket",
+      "description": "Sculpted high-loft insulated puffer engineered with a glossy water-repellent shell, concealed storm placket, and brushed tricot pockets for crisp winter poise.",
+      "price": 19999,
+      "originalPrice": 24999,
+      "discountPercent": 20,
+      "category": "Puffer Jackets",
+      "colors": [
+        {
+          "name": "Ice Grey",
+          "hex": "#D4DCE2"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "stock": 18,
+      "status": "Active",
+      "featured": true,
+      "isNewArrival": true,
+      "originalImageUrl": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_071304_55f839b8-7976-43af-8b07-b439c6be0936.png&w=2048&q=85",
+      "packshotUrl": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_071304_55f839b8-7976-43af-8b07-b439c6be0936.png&w=2048&q=85",
+      "packshotCrop": {
+        "x": 134,
+        "y": 79,
+        "w": 760,
+        "h": 863
+      },
+      "wearPlateUrl": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_071402_80cf9c12-dd74-45cf-a639-1f8580543ff3.png&w=2048&q=85",
+      "tryOnStatus": "ready",
+      "bgRemovalStatus": "ready",
+      "createdAt": "2026-12-19T13:11:55.712Z",
+      "updatedAt": "2026-12-19T13:11:55.712Z",
+      "sortOrder": 0
+    },
+    {
+      "id": "ridge-fleece",
+      "sku": "VST-RF-002",
+      "name": "Ridge Fleece",
+      "pillName": "Ridge Fleece Jacket",
+      "description": "Plush heavyweight sage-green fleece zip jacket crafted for effortless layering. Finished with tonal binding, stand collar warmth, and deep welt pockets.",
+      "price": 12499,
+      "originalPrice": 14999,
+      "discountPercent": 17,
+      "category": "Fleece Jackets",
+      "colors": [
+        {
+          "name": "Sage",
+          "hex": "#94A696"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "stock": 24,
+      "status": "Active",
+      "featured": true,
+      "isNewArrival": true,
+      "originalImageUrl": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_071304_55f839b8-7976-43af-8b07-b439c6be0936.png&w=2048&q=85",
+      "packshotUrl": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_071304_55f839b8-7976-43af-8b07-b439c6be0936.png&w=2048&q=85",
+      "packshotCrop": {
+        "x": 1138,
+        "y": 79,
+        "w": 790,
+        "h": 863
+      },
+      "wearPlateUrl": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_071402_63307d14-96fd-4b18-bae5-034018df0692.png&w=2048&q=85",
+      "tryOnStatus": "ready",
+      "bgRemovalStatus": "ready",
+      "createdAt": "2026-12-19T13:11:55.712Z",
+      "updatedAt": "2026-12-19T13:11:55.712Z",
+      "sortOrder": 1
+    },
+    {
+      "id": "drift-shell",
+      "sku": "VST-DS-003",
+      "name": "Drift Shell",
+      "pillName": "Drift Shell Jacket",
+      "description": "Featherweight 3-layer technical hooded shell featuring fully taped seams, weather-sealed zips, and articulated sleeves built for coastal rain and city movement.",
+      "price": 16499,
+      "originalPrice": 19999,
+      "discountPercent": 18,
+      "category": "Technical Shells",
+      "colors": [
+        {
+          "name": "Light Grey",
+          "hex": "#C6CBD0"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "stock": 15,
+      "status": "Active",
+      "featured": true,
+      "isNewArrival": true,
+      "originalImageUrl": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_071304_55f839b8-7976-43af-8b07-b439c6be0936.png&w=2048&q=85",
+      "packshotUrl": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_071304_55f839b8-7976-43af-8b07-b439c6be0936.png&w=2048&q=85",
+      "packshotCrop": {
+        "x": 137,
+        "y": 1024,
+        "w": 748,
+        "h": 901
+      },
+      "wearPlateUrl": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_071402_01ef6ea1-a2e6-4d0d-83ce-cbae31202ccc.png&w=2048&q=85",
+      "tryOnStatus": "ready",
+      "bgRemovalStatus": "ready",
+      "createdAt": "2026-12-19T13:11:55.712Z",
+      "updatedAt": "2026-12-19T13:11:55.712Z",
+      "sortOrder": 2
+    },
+    {
+      "id": "harbor-parka",
+      "sku": "VST-HP-004",
+      "name": "Harbor Parka",
+      "pillName": "Harbor Parka",
+      "description": "Structured deep-navy hooded parka cut to an architectural silhouette. Designed with insulated lining, adjustable storm cuffs, and matte tonal hardware.",
+      "price": 23999,
+      "originalPrice": 28999,
+      "discountPercent": 17,
+      "category": "Parkas",
+      "colors": [
+        {
+          "name": "Navy",
+          "hex": "#1F2A3C"
+        }
+      ],
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "stock": 11,
+      "status": "Active",
+      "featured": true,
+      "isNewArrival": false,
+      "originalImageUrl": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_071304_55f839b8-7976-43af-8b07-b439c6be0936.png&w=2048&q=85",
+      "packshotUrl": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_071304_55f839b8-7976-43af-8b07-b439c6be0936.png&w=2048&q=85",
+      "packshotCrop": {
+        "x": 1146,
+        "y": 1011,
+        "w": 776,
+        "h": 966
+      },
+      "wearPlateUrl": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_071400_47a4d43c-8f7c-4f0a-b860-1dc753202b92.png&w=2048&q=85",
+      "tryOnStatus": "ready",
+      "bgRemovalStatus": "ready",
+      "createdAt": "2026-12-19T13:11:55.712Z",
+      "updatedAt": "2026-12-19T13:11:55.712Z",
+      "sortOrder": 3
+    }
+  ],
+  "orders": [],
+  "activity": [
+    {
+      "id": "4b9330f9-046f-40c4-9ff1-fdc1d17be334",
+      "type": "upload",
+      "message": "Initial VESTRA 4-piece outerwear collection seeded",
+      "timestamp": "2026-12-19T13:11:55.712Z"
+    }
+  ]
+}

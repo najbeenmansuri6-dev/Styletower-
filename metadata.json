@@ -1,0 +1,6 @@
+{
+  "name": "VESTRA",
+  "description": "Luxury menswear outerwear e-commerce storefront with soft lavender-to-white aesthetic, INR pricing, manual bidirectional virtual try-on, persistent cart, and protected admin dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
